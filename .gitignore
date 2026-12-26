@@ -1,0 +1,5 @@
+.omx/
+*原稿.html
+.DS_Store
+__pycache__/
+.review/
