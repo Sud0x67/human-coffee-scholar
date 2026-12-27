@@ -8,5 +8,6 @@
 
 - 分章稿位于 `manuscript/`，专题见 `coconut.html`。附录 E 的配比图及文字由 `ratios.py` 生成，其他插图与曲线见 `docs/` 和 `plates.py`。
 - 修改后运行 `python3 build.py` 生成网页。用浏览器打开 `docs/index.html` 可离线阅读。外部参考文献需要联网。
-- 印刷版为独立定版文件。重新出书时请在 Chrome 使用 CSS 纸张大小、背景图形和无浏览器页眉页脚选项导出，按新校样更新纸本目录页码并核对分页。网页构建不会覆盖 PDF。
+- 先生成网页，再运行 `node print.cjs` 导出 A5 版 `docs/book.pdf`。需要 Chrome、Node.js 的 Playwright 和 Python 3 的 pypdf。脚本按 PDF 内部链接自动回填目录和末页索引页码，完成后检查分页。
+- 根目录的 `index.html` 是旧稿。审阅新版请打开 `docs/index.html` 或 `docs/book.pdf`。
 - GitHub Pages 从 `master` 分支的 `docs/` 目录发布。

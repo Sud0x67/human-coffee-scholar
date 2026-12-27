@@ -36,6 +36,14 @@ aside>:last-child,blockquote>:last-child{margin-bottom:0}
 figure{margin:2em 0}
 .plate div{width:100%;aspect-ratio:3;overflow:hidden;position:relative}
 .plate img{position:absolute;width:100%;height:300%;left:0}
+.scene div,.pair div{position:relative;overflow:hidden;aspect-ratio:2.28}
+.scene img,.pair img{position:absolute;width:200%;height:300%}
+.scene div{clip-path:inset(3.5% 2%)}
+.pair{display:grid;grid-template-columns:1fr 1fr;width:70%;margin-inline:auto}
+.pair div{aspect-ratio:1}
+.pair img{width:300%;left:0;top:-100%;transform:none}
+.pair div:nth-child(2) img{left:-200%}
+.pair figcaption{grid-column:1/-1}
 figcaption,caption{font-size:14px;color:#785b43;text-align:left;padding:.6em 0;line-height:1.6}
 .scroll{overflow-x:auto;margin:1.8em 0}
 table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.65}
@@ -64,13 +72,22 @@ article{margin:4em auto}
 .sources{display:none}
 @media print{
 .sources{display:block;font-size:9.5pt;line-height:1.55}
-.sources li{margin-bottom:1em;break-inside:avoid}
+.sources li{margin-bottom:.55em;break-inside:avoid}
+.sources li:nth-last-child(2){break-after:avoid}
+#chapter14 .sources{break-before:page}
 .sources ol{padding-left:1.5em}
 .sources a{font:8.4pt/1.35 sans-serif}
+.scene{margin:1.2em 0}
 #paper{display:block;columns:2;column-gap:7mm;break-before:page;font-size:9pt}
 #paper h2{column-span:all}
 #paper h3{margin:.8em 0 .3em;font-size:11pt}
-#paper a{display:block;break-inside:avoid}
+#paper a{display:flex;break-inside:avoid}
+#paper .folio-number{margin-left:auto}
+#chapter24 a{display:inline-block}
+#chapter24 h3{font-size:12pt;margin:.55em 0 .15em}
+#chapter24 p{font-size:9.5pt;line-height:1.55;margin:.25em 0;text-align:left}
+#chapter24 .folio-number{line-height:1.4}
+.folio-number{font:9pt/1.9 Georgia;color:var(--rust);padding-left:.4em}
 #paper b{margin-right:1em}
 .folio{font-size:10.8pt;line-height:1.75}
 .folio h3{margin:.35em 0}

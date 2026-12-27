@@ -2,7 +2,18 @@ const find = selector => document.querySelector(selector)
 const panel = find('#contents')
 const query = find('#query')
 const results = find('#results')
-const entries = [...document.querySelectorAll('article h2, article h3, article p, article tr, article li, article figcaption')].filter(entry => !entry.closest('.sources'))
+const entries = [...document.querySelectorAll('article :is(h2,h3,p,tr,li,caption,figcaption,figure:has(svg))')]
+  .filter(entry => !entry.closest('.sources') && !entry.parentElement.closest('li, tr, figure:has(svg)'))
+
+function normalize(text) {
+  const digits = '零一二三四五六七八九'
+  return text.normalize('NFKC').toLowerCase().replace(/\s+/g,'')
+    .replace(/[零一二三四五六七八九十]+(?=克|毫升|比[零一二三四五六七八九十]|∶|:)|(?<=[比∶:])[零一二三四五六七八九十]+/g, value => {
+      if (!value.includes('十')) return [...value].map(char => digits.indexOf(char)).join('')
+      const [tens, ones] = value.split('十')
+      return String((tens ? digits.indexOf(tens) : 1)*10 + (ones ? digits.indexOf(ones) : 0))
+    }).replace(/(\d)[比∶](?=\d)/g, '$1:')
+}
 entries.forEach((entry, index) => {
   if (!entry.id) entry.id = 'entry' + index
 })
@@ -21,14 +32,14 @@ document.addEventListener('click', event => {
   if (!event.target.closest('#menu') && (!panel.contains(event.target) || event.target.closest('a'))) showPanel(false)
 })
 query.oninput = () => {
-  const keyword = query.value.trim().toLowerCase()
+  const keyword = normalize(query.value)
   results.replaceChildren()
   find('#toc').hidden = Boolean(keyword)
   if (!keyword) return
   let count = 0
   entries.forEach(entry => {
     const content = entry.textContent.trim()
-    const start = content.toLowerCase().indexOf(keyword)
+    const start = normalize(content).indexOf(keyword)
     if (start < 0) return
     count++
 
