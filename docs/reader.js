@@ -37,6 +37,8 @@ query.oninput = () => {
   find('#toc').hidden = Boolean(keyword)
   if (!keyword) return
   let count = 0
+  const matches = document.createDocumentFragment()
+  const definitions = document.createDocumentFragment()
   entries.forEach(entry => {
     const content = entry.textContent.trim()
     const start = normalize(content).indexOf(keyword)
@@ -46,9 +48,19 @@ query.oninput = () => {
     const link = document.createElement('a')
     link.href = '#' + entry.id
     link.textContent = entry.closest('article').querySelector('h2').textContent + '　·　' + content.slice(Math.max(0,start-14),start+32)
-    results.append(link)
+    if (entry.matches('.term')) {
+      const chinese = entry.querySelector('b').textContent
+      const english = entry.querySelector('i').textContent
+      link.textContent = '术语　·　' + chinese + '　' + english
+      const names = [chinese, ...english.split(/ · | \/ /)]
+      if (names.some(name => normalize(name) === keyword)) {
+        definitions.append(link)
+        return
+      }
+    }
+    matches.append(link)
   })
-  results.prepend(count + ' 处匹配')
+  results.append(count + ' 处匹配', definitions, matches)
 }
 function updateProgress() {
   find('progress').value = scrollY / Math.max(1,document.documentElement.scrollHeight-innerHeight)

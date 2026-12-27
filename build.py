@@ -31,6 +31,21 @@ def illustration(match, number):
 
 navigation = []
 
+def glossary(body):
+    names = {}
+
+    def record(match):
+        english = match[2]
+        key = 'term-' + re.sub('[^a-z0-9]+', '-', english.lower()).strip('-')
+        for name in re.split(' · | / ', english):
+            names[name] = key
+        return f'<p class="term" id="{key}">{match[1]}<i>{english}</i>'
+
+    body = re.sub(r'<p class="term">(.+?)<i>(.+?)</i>', record, body)
+    links = ''.join(f'<a href="#{names[name]}">{name}</a>' for name in sorted(names, key=str.casefold))
+    return body.replace('<div class="az"></div>', f'<div class="az">{links}</div>')
+
+
 chapters = []
 labels = [f'{number:02}' for number in range(1, chapter_count+1)]
 for label in [*labels, *appendices]:
@@ -42,6 +57,8 @@ for label in [*labels, *appendices]:
     heading = re.match(r'<h2>(.*?)</h2>', source)
     title = heading[1]
     body = source[heading.end():]
+    if label == 'A':
+        body = glossary(body)
     anchor = f'chapter{number}' if number else f'appendix-{label}'
     navigation.append(f'<a href="#{anchor}"><b>{label}</b>{title}</a>')
     plate = ''

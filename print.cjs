@@ -16,7 +16,7 @@ async function printBook() {
         return image.decode()
       }))
       await document.fonts.ready
-      for (const link of document.querySelectorAll('#paper a, #appendix-D a')) {
+      for (const link of document.querySelectorAll('#paper a, #appendix-D a, .az a, .quick-links a')) {
         const number = document.createElement('span')
         number.className = 'folio-number'
         link.append(number)

@@ -110,6 +110,18 @@ svg{width:100%;height:auto}
 .ratios{display:grid;grid-template-columns:repeat(3,1fr);gap:1em}
 .ratios figure{margin:0}
 .ratios figcaption{text-align:center}
+.quick-links,.az{columns:2 16em;column-gap:1.5em}
+.quick-links a,.az a{display:block;break-inside:avoid;text-decoration:none}
+.term{border-top:1px solid var(--edge);padding-top:.55em;text-align:left;break-inside:avoid}
+.term b{color:var(--pine)}
+.term i{color:var(--rust);font:1em Georgia,serif}
+.term a{float:right;margin-left:.6em;font-variant-numeric:tabular-nums}
+.term:target{background:#f4e6c9}
+#appendix-D a{display:inline-block}
+@media screen and (max-width:550px){
+.ratios{grid-template-columns:repeat(2,minmax(0,1fr))}
+.quick-links a,.az a{padding:.25em 0}
+}
 :target:is(p,li,tr){background:#ffedbd}
 @media(max-width:650px){
 .wave-line section:before{width:2.7em}
@@ -219,9 +231,19 @@ article{margin:4em auto}
 #paper h3{margin:.8em 0 .22em;font-size:12pt;border-bottom:1px solid var(--edge);padding-bottom:.15em}
 #paper a{display:flex;break-inside:avoid;line-height:1.70}
 #paper .folio-number{margin-left:auto;font-size:10pt;line-height:1.70}
-#appendix-D a{display:inline-block}
-#appendix-D h3{font-size:11pt;margin:.25em 0 .08em}
-#appendix-D p{font-size:9.3pt;line-height:1.42;margin:.14em 0;text-align:left}
+#appendix-A,#appendix-B,#appendix-C{font-size:10.8pt;line-height:1.65}
+#appendix-A h3,#appendix-B-2,#appendix-B-3,#appendix-B .sources,.index-next{break-before:page;margin-top:0}
+#appendix-A h3{font-size:14pt}
+.term{font-size:10.5pt;line-height:1.52;margin:.55em 0;padding-top:.45em}
+#appendix-A-7 ~ .term{font-size:10pt;line-height:1.4;margin:.32em 0;padding-top:.26em}
+.quick-links{columns:1;line-height:1.95}
+.quick-links a,.az a{display:flex;justify-content:space-between;align-items:baseline}
+.az{columns:2;font-size:9.4pt;line-height:1.47}
+.az .folio-number{line-height:1.42}
+#appendix-B p{break-inside:avoid}
+#appendix-D h3{font-size:11.5pt;margin:.38em 0 .08em}
+#appendix-D p{font-size:9.8pt;line-height:1.48;margin:.12em 0;text-align:left}
+#appendix-D header{padding-top:0;margin-bottom:.4em}
 #appendix-D .folio-number{line-height:1.4}
 .folio-number{font:9pt/1.9 Georgia;color:var(--rust);padding-left:.4em}
 #paper b{width:2.6em;font-weight:normal}
