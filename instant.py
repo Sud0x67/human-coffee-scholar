@@ -184,7 +184,7 @@ def freeze(key):
         art += circle(276,160,6,RUST)+label(343,172,'三相点',21,RUST)
         art += arrow('M108 214H310')+label(240,250,'等压供热',19,RUST)
         art += label(34,48,'压')+label(34,76,'力')+label(470,310,'温度 →')
-        return 330,art,'纯水相图局部，坐标不按比例。三相点约为 0.01 °C、611.7 帕。'
+        return 330,art,'纯水相图局部，坐标不按比例。三相点约为 0.01 ℃、611.7 帕。'
     if key == 'dryer':
         art = box(22,65,270,207,GLASS)+box(345,65,138,207,WATER)
         art += label(150,39,'低压干燥室')+label(412,39,'冷凝器')

@@ -237,11 +237,11 @@ def study():
     for index,title in enumerate(['咖啡样品','烘焙程度','起始水温']):
         center = 97+183*index
         art += label(center,38,title)
-        for row,item in enumerate([['甲','乙','丙'],['浅','中','深'],['4℃','22℃','92℃']][index]):
+        for row,item in enumerate([['甲','乙','丙'],['浅','中','深'],['4 ℃','22 ℃','92 ℃']][index]):
             art += box(center-67,55+row*45,134,39,[GLASS,SAND,PAPER][index])+label(center,82+row*45,item)
         if index<2:
             art += label(center+92,131,'×',28,RUST)
-    return 251,art+label(280,229,'27 种组合　同为 2% TDS，4℃ 品尝',22),'每一款咖啡都经历三种烘焙程度和三种浸泡温度。'
+    return 251,art+label(280,229,'27 种组合　同为 2% TDS，4 ℃ 品尝',22),'每一款咖啡都经历三种烘焙程度和三种浸泡温度。'
 
 
 def dilute():
@@ -348,7 +348,7 @@ ILLUSTRATIONS = {
     'resist': resistance,
     'practice': lambda: sequence('正放练习　14 克粉，210 克水',[('0:00','注水，轻搅，插入推杆'),('1:30','开始轻压'),('约 2:00','听到持续气声，停手')],'从水接触咖啡粉开始计时。图中时间为分、秒。'),
     'hoff': lambda: sequence('两种正放配方',[('原版入门','一勺粉略冒尖，水至 ④'),('开始下压','搅拌 10 秒后'),('霍夫曼','11 克粉，加水 200 克'),('开始下压','静置、轻晃，至 2 分 30 秒')],'刻度指筒内高度，不等于固定的注水重量。'),
-    'wac': lambda: sequence('2014 年世界爱乐压大赛',[('冠军前段','40 克，78℃'),('冠军后段','210 克，78℃'),('亚军前段','80 克，35℃'),('亚军后段','135 克，92℃')],'两份赛用配方均为正放、纸滤。复做时以所用型号的容量上限为准。'),
+    'wac': lambda: sequence('2014 年世界爱乐压大赛',[('冠军前段','40 克，78 ℃'),('冠军后段','210 克，78 ℃'),('亚军前段','80 克，35 ℃'),('亚军后段','135 克，92 ℃')],'两份赛用配方均为正放、纸滤。复做时以所用型号的容量上限为准。'),
     'bypass': bypass,
     'cold': lambda: drinks('cold'),
     'iced': lambda: drinks('iced'),

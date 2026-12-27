@@ -75,8 +75,10 @@ for label in [*labels, *appendices]:
                   lambda match: illustration(match, number), body)
     body = re.sub(r'<figure data-plot="(\w+)"></figure>', lambda match: diagrams(match[1]), body)
     references = {}
-    for url, name in re.findall(r'<a\b[^>]*href="(https?://[^"]+)"[^>]*>(.*?)</a>', body, re.S):
-        references.setdefault(escape(unescape(url)), re.sub('<[^>]+>', '', name))
+    for url, attrs, name in re.findall(r'<a\b[^>]*href="(https?://[^"]+)"([^>]*)>(.*?)</a>', body, re.S):
+        citation = re.search(r'data-cite="([^"]+)"', attrs)
+        citation_title = citation[1] if citation else re.sub('<[^>]+>', '', name)
+        references.setdefault(escape(unescape(url)), escape(unescape(citation_title)))
     if references:
         links = ''.join(f'<li>{name}<br><a href="{url}">{url}</a></li>' for url, name in references.items())
         body += f'<section class="sources"><h3>{label}　资料索引</h3><ol>{links}</ol></section>'
@@ -85,7 +87,8 @@ for label in [*labels, *appendices]:
     for index, item in enumerate(re.split(r'(?=<h3>)',body)):
         key = f'{anchor}-{index}'
         if index:
-            item = item.replace('<h3>',f'<h3 id="{key}">',1)
+            prefix = f'{number}.{index}　' if number and number <= 5 and not item.startswith(f'<h3>{label}　资料索引') else ''
+            item = item.replace('<h3>',f'<h3 id="{key}">{prefix}',1)
         sections.append(item)
     chapters.append(f'<article id="{anchor}"><header><small>{part}　/　{label}</small><h2>{title}</h2></header>{"".join(sections)}</article>')
 

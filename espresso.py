@@ -318,7 +318,7 @@ def fine():
     art += label(82,34,'萃取率',21) + label(112,263,'较粗') + label(476,263,'较细')
     art += stroke('M100 205Q262 93 487 53',BLUE,4) + label(373,49,'均匀流动模型',20,BLUE)
     art += stroke('M100 205Q302 51 482 173',RUST,4) + label(388,202,'试验趋势',20,RUST)
-    return panel(285,art,'据 Cameron 等人的研究画出两种变化趋势，非原始数据。横向从粗到细，不对应磨豆机刻度。')
+    return panel(285,art,'据卡梅伦等人的研究画出两种变化趋势，非原始数据。横向从粗到细，不对应磨豆机刻度。')
 
 
 def milk():

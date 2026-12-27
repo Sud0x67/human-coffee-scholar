@@ -224,6 +224,9 @@ article{margin:4em auto}
 .scene{margin:1.2em 0}
 #chapter14 .week textarea,#residual:not([hidden]){display:none}
 #chapter14 .week td{height:45pt}
+#chapter13 .scroll:has(.blind){break-inside:avoid}
+#chapter13 .scroll:has(.blind) + .scroll:has(.blind){break-before:page}
+#chapter13 .blind td{height:39pt}
 #chapter14 .last-cup{break-before:page;margin-top:0}
 #chapter14 .last-cup p{margin:1.4em 0}
 #paper{display:block;break-before:page;font-size:10.5pt}
@@ -240,6 +243,9 @@ article{margin:4em auto}
 .quick-links a,.az a{display:flex;justify-content:space-between;align-items:baseline}
 .az{columns:2;font-size:9.4pt;line-height:1.47}
 .az .folio-number{line-height:1.42}
+.term .folio-number{line-height:1.4;white-space:nowrap}
+.term .folio-number::before{content:"· 第 "}
+.term .folio-number::after{content:" 页"}
 #appendix-B p{break-inside:avoid}
 #appendix-D h3{font-size:11.5pt;margin:.38em 0 .08em}
 #appendix-D p{font-size:9.8pt;line-height:1.48;margin:.12em 0;text-align:left}

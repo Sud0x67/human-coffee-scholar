@@ -452,7 +452,7 @@ def decaf(key):
         art += stroke('M60 22V263H525',PINE,3)
         art += stroke('M64 243Q149 233 177 211Q227 193 279 126M177 211L207 23',BLUE,3)
         art += stroke('M60 126H279V263',INK,1)+circle(279,126,6,RUST)+circle(177,211,5,INK)
-        art += label(35,43,'压')+label(35,71,'力')+label(128,116,'7.38 MPa',18,INK)+label(269,291,'31 °C',19)
+        art += label(35,43,'压')+label(35,71,'力')+label(128,116,'7.38 MPa',18,INK)+label(269,291,'31 ℃',19)
         art += label(137,161,'固态')+label(239,69,'液态')+label(407,79,'超临界区',23)+label(406,222,'气态')
         art += label(344,150,'临界点',21,RUST)+label(480,292,'温度 →',20)
         return 313,art,'二氧化碳相图局部，不按比例。右上方为超临界区，临界点在液气分界线末端。'
