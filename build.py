@@ -7,48 +7,56 @@ from ratios import guide
 root = Path(__file__).resolve().parent
 sources = root / 'manuscript'
 public = root / 'docs'
-parts = ['咖啡的起源与故事', '从产地到杯中的旅程', '冲煮的艺术与科学', '当代咖啡品牌图鉴', '咖啡行业洞察', '附录']
-starts = [1, 4, 8, 13, 16, 19]
+parts = {1: '咖啡与人类', 4: '从咖啡树到咖啡豆', 8: '冲煮与品鉴'}
+chapter_count = 14
+appendices = ('A', 'B', 'C', 'D')
 captions = [
     '航船 · 咖啡壶 · 手摇磨', '意式吧台 · 喫茶店 · 北欧咖啡馆', '罐装咖啡 · 外带杯 · 手冲壶',
     '白花 · 成熟果 · 果实剖面', '林下栽培 · 山地咖啡园 · 成行种植', '晒床 · 水槽 · 带壳豆',
     '滚筒 · 取样勺 · 冷却盘', '刀盘 · 秤与水 · 折射仪', '折纸 · 注水 · 分享壶',
     '浓缩 · 蒸汽 · 奶泡', '法压壶与虹吸壶', '杯测碗 · 啜吸勺 · 香气参照物',
-    '街角店 · 包装袋 · 甜点风味咖啡', '外带窗口 · 椰乳咖啡 · 瓶装饮品', '磨豆机 · 咖啡机 · 滤杯',
-    '麻袋 · 货船 · 样品烘焙', '动线 · 杯具 · 小票', '出杯 · 评鉴 · 比赛'
 ]
 
-def scene(match, number):
+def illustration(match, number):
+    kind, slot, alt, label = match.groups()
+    caption = f'<figcaption>{label}</figcaption>' if label else ''
+    if kind in ('history', 'culture', 'waves', 'tree', 'origin', 'mill'):
+        sheet, row = divmod(int(slot), 3)
+        asset = 'history.jpg' if kind == 'history' else f'{kind}{sheet+1}.jpg'
+        return f'<figure class="{kind}"><div><img src="{asset}" loading="lazy" style="top:-{row*100}%" alt="{alt or label}"></div>{caption}</figure>'
     sheet, position = divmod(number-1, 6)
     row, column = divmod(position, 2)
-    asset = sheet + 1 + 3*int(match[1])
-    return f'<figure class="scene"><div><img loading="lazy" src="scenes{asset}.jpg" style="top:-{row*100}%;left:-{column*100}%" alt="{match[2]}"></div><figcaption>{match[2]}</figcaption></figure>'
-
+    asset = sheet + 1 + 3*int(slot)
+    return f'<figure class="scene"><div><img loading="lazy" src="scenes{asset}.jpg" style="top:-{row*100}%;left:-{column*100}%" alt="{alt or label}"></div>{caption}</figure>'
 
 navigation = []
+
 chapters = []
-for number in range(1, 25):
-    label = f'{number:02}' if number < 19 else chr(65 + number - 19)
-    if number in starts:
-        part = parts[starts.index(number)]
+labels = [f'{number:02}' for number in range(1, chapter_count+1)]
+for label in [*labels, *appendices]:
+    number = int(label) if label.isdigit() else None
+    if number in parts or label == appendices[0]:
+        part = parts[number] if number else '附录'
         navigation.append(f'<h3>{part}</h3>')
-    source = guide() if label == 'E' else (sources / f'{label}.html').read_text().strip()
+    source = guide() if label == 'C' else (sources / f'{label}.html').read_text().strip()
     heading = re.match(r'<h2>(.*?)</h2>', source)
     title = heading[1]
     body = source[heading.end():]
-    anchor = f'chapter{number}'
+    anchor = f'chapter{number}' if number else f'appendix-{label}'
     navigation.append(f'<a href="#{anchor}"><b>{label}</b>{title}</a>')
     plate = ''
-    if number < 19:
+    if number and 2 < number <= len(captions):
         sheet, row = divmod(number-1, 3)
         plate = f'<figure class="plate"><div><img loading="lazy" src="atlas{sheet+1}.jpg" style="top:-{row*100}%" alt="{captions[number-1]}"></div><figcaption>图版 {label}　{captions[number-1]}</figcaption></figure>'
         if number == 11:
             plate = '<figure class="pair"><div><img src="atlas4.jpg" alt="法压壶"></div><div><img src="atlas4.jpg" alt="虹吸壶"></div><figcaption>图版 11　法压壶与虹吸壶</figcaption></figure>'
-    body = body.replace('<h3>', plate + '<h3>', 1)
-    if number == 14:
-        body += (sources / 'coconut.html').read_text().replace('<section ', '<section id="coconut" ', 1)
+    if '<figure data-plate></figure>' in body:
+        body = body.replace('<figure data-plate></figure>', plate, 1)
+    else:
+        body = body.replace('<h3>', plate + '<h3>', 1)
+    body = re.sub(r'<figure data-(history|culture|waves|tree|origin|mill|scene)="(\d+)"(?: data-alt="([^"]+)")?>([^<]*)</figure>',
+                  lambda match: illustration(match, number), body)
     body = re.sub(r'<figure data-plot="(\w+)"></figure>', lambda match: diagrams(match[1]), body)
-    body = re.sub(r'<figure data-scene="([01])">([^<]+)</figure>', lambda match: scene(match, number), body)
     references = {}
     for url, name in re.findall(r'<a\b[^>]*href="(https?://[^"]+)"[^>]*>(.*?)</a>', body, re.S):
         references.setdefault(escape(unescape(url)), re.sub('<[^>]+>', '', name))

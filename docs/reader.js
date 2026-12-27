@@ -55,3 +55,25 @@ function updateProgress() {
 }
 window.addEventListener('scroll',updateProgress,{passive:true})
 updateProgress()
+
+const residual = find('#residual')
+if (residual) {
+  function estimateRemaining() {
+    const {dose, start, finish, half} = residual.elements
+    const result = residual.querySelector('output')
+    if (!residual.checkValidity()) {
+      result.textContent = '请填写有效的时间、摄入量和半衰期。'
+      return
+    }
+    const elapsed = (finish.valueAsNumber - start.valueAsNumber) / 3600000
+    const hours = elapsed < 0 ? elapsed + 24 : elapsed
+    const amount = dose.valueAsNumber * 2 ** (-hours / half.valueAsNumber)
+    result.textContent = (elapsed < 0 ? '次日 ' : '当日 ') + finish.value + '　预计剩余 ' +
+      (amount > 0 && amount < .1 ? '不足 0.1' : amount.toFixed(1)) + ' 毫克'
+  }
+  residual.hidden = false
+  residual.addEventListener('input', estimateRemaining)
+  residual.addEventListener('reset', () => setTimeout(estimateRemaining, 0))
+  residual.addEventListener('submit', event => event.preventDefault())
+  estimateRemaining()
+}

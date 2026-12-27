@@ -21,7 +21,8 @@ input{width:100%;padding:.65em;background:white;border:1px solid var(--edge);mar
 #cover{display:grid;grid-template-columns:1fr 1fr;max-width:1120px;margin:5vh auto;align-items:center;color:var(--pine);padding:0 3vw}
 #cover img{grid-column:2;grid-row:1;width:100%;max-height:84vh;object-fit:cover}
 #cover div{grid-row:1}
-h1{font-size:clamp(48px,7vw,86px);line-height:1.19;letter-spacing:.04em;margin:.45em 0 .2em}
+h1{font-size:min(6.8vw,76px);line-height:1.19;letter-spacing:.04em;margin:.45em 0 .2em}
+.credits{font-size:16px;letter-spacing:.03em}
 #cover [lang]{font:italic clamp(22px,3vw,40px)/1.1 Georgia,serif;margin:.4em 0 1.2em}
 small{font-size:13px;letter-spacing:.15em;color:var(--rust)}
 article{max-width:740px;margin:6em auto;padding:0 22px}
@@ -29,11 +30,64 @@ header{border-top:2px solid var(--pine);padding-top:2em}
 h2,h3,h4{color:var(--pine);line-height:1.4;text-wrap:balance}
 h2{font-size:2.2em;margin:.5em 0 1em}
 article h3{margin:2.2em 0 .7em;font-size:1.45em}
+article h4{margin:1.6em 0 .5em;font-size:1.15em}
 p{margin:.95em 0;text-align:justify}
+.signature{text-align:right;break-inside:avoid}
 aside,blockquote{margin:1.8em 0;background:#eee8d7;padding:1em 1.35em;border-left:3px solid var(--rust);font-size:.94em}
 aside>:first-child,blockquote>:first-child{margin-top:0}
 aside>:last-child,blockquote>:last-child{margin-bottom:0}
 figure{margin:2em 0}
+.history div,.culture div,.waves div,.tree div,.origin div,.mill div{position:relative;overflow:hidden;aspect-ratio:2}
+.history img,.culture img,.waves img,.tree img,.origin img,.mill img{position:absolute;width:100%;height:300%;left:0}
+.culture img,.waves img,.tree img,.origin img,.mill img{transform:scale(1.016)}
+#chapter6 table{table-layout:fixed}
+#chapter6 .mill-label{display:block;font-size:.65em;letter-spacing:.09em;color:var(--rust);margin-bottom:.35em}
+#chapter6 .mill-science :is(h3,h4){background:#e5eddf;padding:.4em .6em;border-left:3px solid #486b4e}
+#chapter6 .mill-science .mill-label{color:#345e47}
+#chapter6 .mill-atlas :is(h3,h4){border-top:2px solid #ad774f;padding-top:.45em}
+#chapter6 .mill-en{display:block;font:italic .8em/1.4 Georgia,serif;color:#775335}
+.processing-map a:is(:hover,:focus) rect{stroke:#994c26;stroke-width:3;fill:#f8ecd0}
+#chapter6 :is(th,td){min-width:0;padding:.5em .35em}
+#chapter6 th:first-child{width:23%}
+#chapter7 .roast-label{display:block;font-size:.65em;letter-spacing:.09em;color:var(--rust);margin-bottom:.35em}
+#chapter7 .roast-science :is(h3,h4){background:#e5eddf;padding:.4em .6em;border-left:3px solid #486b4e}
+#chapter7 .roast-science .roast-label{color:#345e47}
+#chapter7 .roast-guide :is(h3,h4){border-top:2px solid #ad774f;padding-top:.45em}
+#chapter7 .botany svg text{font-family:Georgia,"PingFang SC",sans-serif}
+#roast-map a:is(:hover,:focus) rect{stroke:#994c26;stroke-width:3;fill:#f8ecd0}
+:is(#chapter8,#chapter9,#chapter10,#chapter11,#chapter12,#chapter13,#chapter14) .brew-label{display:block;font-size:.65em;letter-spacing:.09em;color:var(--rust);margin-bottom:.35em}
+:is(#chapter8,#chapter9,#chapter10,#chapter11,#chapter12,#chapter13,#chapter14) .brew-measure :is(h3,h4){background:#e1efea;padding:.4em .6em;border-left:3px solid #23605d}
+:is(#chapter8,#chapter9,#chapter10,#chapter11,#chapter12,#chapter13,#chapter14) .brew-measure .brew-label{color:#23605d}
+:is(#chapter8,#chapter9,#chapter10,#chapter11,#chapter12,#chapter13,#chapter14) .brew-variables :is(h3,h4){border-top:2px solid #ad774f;padding-top:.45em}
+:is(#chapter8,#chapter9,#chapter10,#chapter11,#chapter12,#chapter13,#chapter14) .botany svg text{font-family:Georgia,"PingFang SC",sans-serif}
+:is(#chapter8,#chapter9,#chapter10,#chapter11,#chapter12,#chapter13,#chapter14) :is(th,td){min-width:0;padding:.5em}
+:is(#brew-map,#pour-map,#espresso-map,#immersion-map,#sensory-map,#instant-map,#caf-map) a:is(:hover,:focus) rect{stroke:#994c26;stroke-width:3;fill:#f8ecd0}
+#chapter5 table{table-layout:fixed;font-variant-numeric:tabular-nums}
+#chapter5 :is(th,td){min-width:0;text-align:right;padding:.45em .2em}
+#chapter5 :is(th,td):first-child{text-align:left;width:28%}
+#chapter4 table{table-layout:fixed}
+#chapter4 th:first-child{width:25%}
+#chapter4 :is(th,td){min-width:0}
+.cultivar h4{padding:.35em .65em;background:#e7e6d6;border-left:3px solid var(--pine)}
+.cultivar h4 a{font-family:Georgia,serif;font-weight:400}
+.wave-line figcaption{font-size:1.2em;color:var(--pine);font-weight:bold}
+.wave-line section{--ink:#91552e;position:relative;border-left:2px solid var(--ink);padding:.5em 0 .5em 1em;margin-left:.35em}
+.wave-line section:nth-of-type(2){--ink:#436657}
+.wave-line section:nth-of-type(3){--ink:#485f7a}
+.wave-line section:before{content:"";float:right;background:url(atlas1.jpg) left bottom/300% 300%;width:4.5em;aspect-ratio:1}
+.wave-line section:nth-of-type(2):before{background-position:center bottom}
+.wave-line section:nth-of-type(3):before{background-position:right bottom}
+.wave-line h4{margin:0 0 .35em;color:var(--ink);font-size:1.04em}
+.wave-line ol{list-style:none;padding:0;margin:0;font-size:.86em}
+.wave-line li{position:relative;margin:.2em 0}
+.wave-line li:before{content:"";position:absolute;left:calc(-1.43em - 1px);top:.6em;width:.54em;height:.54em;background:var(--ink);border-radius:50%}
+.wave-line b{display:inline-block;min-width:3em;color:var(--ink);margin-right:.5em}
+.wave-line p{font-size:.82em;color:#785b43}
+#chapter3 table{table-layout:fixed}
+#chapter3 th:first-child{width:22%}
+#chapter3 th:nth-child(2){width:32%}
+#chapter3 :is(th,td){min-width:0}
+#chapter1 figure{margin:1.2em 0}
 .plate div{width:100%;aspect-ratio:3;overflow:hidden;position:relative}
 .plate img{position:absolute;width:100%;height:300%;left:0}
 .scene div,.pair div{position:relative;overflow:hidden;aspect-ratio:2.28}
@@ -46,6 +100,9 @@ figure{margin:2em 0}
 .pair figcaption{grid-column:1/-1}
 figcaption,caption{font-size:14px;color:#785b43;text-align:left;padding:.6em 0;line-height:1.6}
 .scroll{overflow-x:auto;margin:1.8em 0}
+#chapter13 .blind{table-layout:fixed;width:100%}
+#chapter13 .blind :is(th,td){border:1px solid var(--edge);height:33pt}
+#chapter13 .blind :is(th,td):first-child{width:27%}
 table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.65}
 th,td{padding:.65em;border-bottom:1px solid var(--edge);text-align:left;vertical-align:top;min-width:5em}
 th{background:#e7e6d6;color:var(--pine)}
@@ -55,6 +112,7 @@ svg{width:100%;height:auto}
 .ratios figcaption{text-align:center}
 :target:is(p,li,tr){background:#ffedbd}
 @media(max-width:650px){
+.wave-line section:before{width:2.7em}
 body{font-size:17px}
 .bar,footer{font-size:12px}
 #cover{display:flex;flex-direction:column;padding:0;margin:0}
@@ -62,33 +120,111 @@ body{font-size:17px}
 #cover div{width:100%;padding:1.5em}
 #cover br{display:none}
 #cover [lang] br{display:inline}
-h1{font-size:10vw}
+h1{font-size:9.7vw}
 h2{font-size:1.8em}
 article{margin:4em auto}
 }
 @page{size:148mm 210mm;margin:17mm 15mm 18mm;@bottom-center{content:counter(page);font:9pt Georgia;color:#785b43}}
 @page:first{@bottom-center{content:none}}
+#chapter14 .brew-health :is(h3,h4){border-bottom:2px solid var(--edge);padding-bottom:.4em}
+#chapter14 .week{table-layout:fixed}
+#chapter14 .week :is(th,td){border:1px solid var(--edge);font-size:.88em}
+#chapter14 .week :is(th,td):first-child{width:10%}
+#chapter14 .week :is(th,td):nth-child(3){width:20%}
+#chapter14 .week textarea{width:100%;min-height:4em;resize:vertical;background:none;border:none;color:inherit}
+#chapter14 .last-cup{margin-top:4em}
+#chapter14 .last-cup figcaption{display:none}
+#residual:not([hidden]){display:grid;gap:.8em;padding:1em;background:var(--paper);border:1px solid var(--edge)}
+#residual label{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#residual input{width:7.6em;padding:.4em;font:inherit}
+#residual output{color:var(--rust)}
+#residual button{justify-self:start}
 #paper{display:none}
 .sources{display:none}
 @media print{
+#chapter4{font-size:11.5pt;line-height:1.75}
+#chapter4 h3,#chapter4 .leaf{break-before:page;margin:0 0 .65em}
+#chapter4 p,#chapter4 figure,#chapter4 .scroll{margin:.7em 0}
+#chapter4 .botany{margin:.45em auto}
+#chapter4 .botany svg{display:block;max-height:285pt}
+#chapter4 .botany figcaption{padding:.35em 0}
+#chapter4 .cultivar h4{margin:.75em 0 .35em}
+#chapter4 .leaf{font-size:14pt}
+#chapter4 .sources{break-before:page}
+#chapter5{font-size:11.5pt;line-height:1.75}
+#chapter5 h3,#chapter5 .leaf{break-before:page;margin:0 0 .6em}
+#chapter5 .leaf{font-size:14pt}
+#chapter5 p,#chapter5 figure,#chapter5 .scroll{margin:.65em 0}
+#chapter5 .sources{break-before:page}
+#chapter5 .sources li{margin-bottom:.32em}
+#chapter6{font-size:11.5pt;line-height:1.75}
+#chapter6 h3,#chapter6 .leaf{break-before:page;margin:0 0 .6em}
+#chapter6 .leaf{font-size:14pt}
+#chapter6 p,#chapter6 figure,#chapter6 .scroll{margin:.7em 0}
+#chapter6 .mill-atlas p{margin:.6em 0}
+#chapter6 .botany svg{display:block}
+#chapter6 .processing-map{break-before:page;margin:0}
+#chapter6 .processing-map svg{max-height:435pt}
+#chapter6 .sources{break-before:page}
+#chapter7{font-size:11.5pt;line-height:1.75}
+#chapter7 h3,#chapter7 .leaf{break-before:page;margin:0 0 .6em}
+#chapter7 .leaf{font-size:14pt}
+#chapter7 p,#chapter7 figure,#chapter7 aside{margin:.7em 0}
+#chapter7 .botany svg{display:block;max-height:245pt}
+#chapter7 #roast-map{break-before:page;margin:0}
+#roast-map svg{max-height:435pt}
+#chapter7 .roast-guide h3#chapter7-8 + figure svg{max-height:345pt}
+:is(#chapter8,#chapter9,#chapter10,#chapter11,#chapter12,#chapter13,#chapter14){font-size:11.5pt;line-height:1.75}
+:is(#chapter8,#chapter9,#chapter10,#chapter11,#chapter12,#chapter13,#chapter14) h3,:is(#chapter8,#chapter9,#chapter10,#chapter11,#chapter12,#chapter13,#chapter14) .leaf{break-before:page;margin:0 0 .6em}
+:is(#chapter8,#chapter9,#chapter10,#chapter11,#chapter12,#chapter13,#chapter14) .leaf{font-size:14pt}
+:is(#chapter8,#chapter9,#chapter10,#chapter11,#chapter12,#chapter13,#chapter14) p,:is(#chapter8,#chapter9,#chapter10,#chapter11,#chapter12,#chapter13,#chapter14) figure,:is(#chapter8,#chapter9,#chapter10,#chapter11,#chapter12,#chapter13,#chapter14) .scroll,:is(#chapter8,#chapter9,#chapter10,#chapter11,#chapter12,#chapter13,#chapter14) aside{margin:.7em 0}
+:is(#chapter8,#chapter9,#chapter10,#chapter11,#chapter12,#chapter13,#chapter14) .botany svg{display:block;max-height:245pt}
+:is(#chapter8,#chapter9,#chapter10,#chapter11,#chapter12,#chapter13,#chapter14) :is(#brew-map,#pour-map,#espresso-map,#immersion-map,#sensory-map,#instant-map,#caf-map){break-before:page;margin:0}
+:is(#brew-map,#pour-map,#espresso-map,#immersion-map,#sensory-map,#instant-map,#caf-map) svg{max-height:435pt}
+#chapter3{font-size:11.5pt;line-height:1.75}
+#chapter3 h3{break-before:page;margin:0 0 .7em}
+#chapter3 figure,#chapter3 p,#chapter3 .scroll{margin:.75em 0}
+#chapter3 .scroll,#chapter3 .wave-line{break-inside:avoid}
+#chapter3 .wave-line{break-before:page;line-height:1.55}
+#chapter3 p{break-inside:avoid}
+#chapter2{font-size:11.5pt;line-height:1.8}
+#chapter2 h3{break-before:page;margin:0 0 .55em}
+#chapter2 p{margin:.75em 0;break-inside:avoid}
+#chapter2 figure{margin:1em 0}
+#chapter2-13 ~ .culture{width:83%;margin:.6em auto}
+#chapter2 .sources{break-before:page}
+#chapter1{font-size:11.5pt;line-height:1.8}
+#chapter1 header{padding-top:1em}
+#chapter1 h2{margin-bottom:.6em}
+#chapter1 h3{margin:1em 0 .55em}
+#chapter1 figure{margin:.85em 0}
+#chapter1 p{margin:.75em 0}
+#intro{font-size:10.5pt;line-height:1.5}
+#intro header{padding-top:.6em}
+#intro h2{margin:0 0 .35em}
+#intro p{margin:.4em 0}
+#intro>a{display:none}
 .sources{display:block;font-size:9.5pt;line-height:1.55}
 .sources li{margin-bottom:.55em;break-inside:avoid}
 .sources li:nth-last-child(2){break-after:avoid}
-#chapter14 .sources{break-before:page}
 .sources ol{padding-left:1.5em}
 .sources a{font:8.4pt/1.35 sans-serif}
 .scene{margin:1.2em 0}
-#paper{display:block;columns:2;column-gap:7mm;break-before:page;font-size:9pt}
-#paper h2{column-span:all}
-#paper h3{margin:.8em 0 .3em;font-size:11pt}
-#paper a{display:flex;break-inside:avoid}
-#paper .folio-number{margin-left:auto}
-#chapter24 a{display:inline-block}
-#chapter24 h3{font-size:12pt;margin:.55em 0 .15em}
-#chapter24 p{font-size:9.5pt;line-height:1.55;margin:.25em 0;text-align:left}
-#chapter24 .folio-number{line-height:1.4}
+#chapter14 .week textarea,#residual:not([hidden]){display:none}
+#chapter14 .week td{height:45pt}
+#chapter14 .last-cup{break-before:page;margin-top:0}
+#chapter14 .last-cup p{margin:1.4em 0}
+#paper{display:block;break-before:page;font-size:10.5pt}
+#paper h2{margin:0 0 .6em}
+#paper h3{margin:.8em 0 .22em;font-size:12pt;border-bottom:1px solid var(--edge);padding-bottom:.15em}
+#paper a{display:flex;break-inside:avoid;line-height:1.70}
+#paper .folio-number{margin-left:auto;font-size:10pt;line-height:1.70}
+#appendix-D a{display:inline-block}
+#appendix-D h3{font-size:11pt;margin:.25em 0 .08em}
+#appendix-D p{font-size:9.3pt;line-height:1.42;margin:.14em 0;text-align:left}
+#appendix-D .folio-number{line-height:1.4}
 .folio-number{font:9pt/1.9 Georgia;color:var(--rust);padding-left:.4em}
-#paper b{margin-right:1em}
+#paper b{width:2.6em;font-weight:normal}
 .folio{font-size:10.8pt;line-height:1.75}
 .folio h3{margin:.35em 0}
 .folio figure{margin:.75em 0}
@@ -98,11 +234,14 @@ body{background:white;font-size:12pt;line-height:1.95;print-color-adjust:exact}
 #cover img{width:100%;height:100%;max-height:none;object-fit:cover}
 #cover div{position:absolute;top:9mm;left:0;padding:5mm;background:var(--paper)}
 #cover [lang]{font-size:14pt}
-h1{font-size:32pt}
+h1{font-size:23pt}
+#cover h1 br{display:inline}
+#cover .credits{font-size:10pt;margin-top:1em}
 #cover p{margin:0}
 article,.folio{break-before:page;margin:0;padding:0;max-width:none}
 h2{font-size:21pt}
 article h3{font-size:15pt;margin-top:1.3em}
+article h4{font-size:12.5pt;margin:1.1em 0 .4em}
 header,h2,h3,h4,caption{break-after:avoid}
 p,li{orphans:2;widows:2}
 figure,tr,aside,blockquote{break-inside:avoid}
@@ -111,4 +250,19 @@ table{font-size:9.5pt;line-height:1.5}
 caption,figcaption{font-size:8.5pt}
 th,td{padding:.45em;min-width:0}
 a{text-decoration:none}
+}
+.tasting-sheet label{display:grid;grid-template-columns:35% 1fr;align-items:center;border-bottom:1px solid #c8b99f;padding:.5em;color:var(--pine)}
+.tasting-sheet textarea{font:inherit;background:#fffdf5;color:#332717;border:1px solid #c8b99f;width:100%;resize:vertical}
+@media print{
+.tasting-sheet label{font-size:10pt;padding:0 5pt;min-height:32pt}
+.tasting-sheet textarea{border:0;border-left:1px solid #c8b99f;height:31pt;line-height:14pt;resize:none}
+}
+:is(#chapter13,#chapter14) .sources{line-height:1.32}
+:is(#chapter13,#chapter14) .sources li{margin-bottom:.18em}
+:is(#chapter13,#chapter14) .sources a{font-size:8.1pt;line-height:1.22}
+#chapter12 .sense-pair{break-inside:avoid}
+@media print{
+#chapter12 .sense-pair .botany svg{max-height:96pt}
+#chapter12 .sense-pair figure,#chapter12 .sense-pair p{margin:.4em 0}
+#chapter12 .sense-pair figcaption{padding:2pt}
 }
