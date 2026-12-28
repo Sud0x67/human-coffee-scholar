@@ -235,11 +235,13 @@ article{margin:4em auto}
 #paper a{display:flex;break-inside:avoid;line-height:1.70}
 #paper .folio-number{margin-left:auto;font-size:10pt;line-height:1.70}
 #appendix-A,#appendix-B,#appendix-C{font-size:10.8pt;line-height:1.65}
-#appendix-A h3,#appendix-B-2,#appendix-B-3,#appendix-B .sources,.index-next{break-before:page;margin-top:0}
+#appendix-A h3,#appendix-B-2,#appendix-B-4,#appendix-B .sources,.index-next{break-before:page;margin-top:0}
 #appendix-A h3{font-size:14pt}
 .term{font-size:10.5pt;line-height:1.52;margin:.55em 0;padding-top:.45em}
 #appendix-A-7 ~ .term{font-size:10pt;line-height:1.4;margin:.32em 0;padding-top:.26em}
 .quick-links{columns:1;line-height:1.95}
+#appendix-C .quick-links a{padding:.05em 0;line-height:1.38}
+#appendix-C .folio-number{line-height:1.38}
 .quick-links a,.az a{display:flex;justify-content:space-between;align-items:baseline}
 .az{columns:2;font-size:9.4pt;line-height:1.47}
 .az .folio-number{line-height:1.42}
