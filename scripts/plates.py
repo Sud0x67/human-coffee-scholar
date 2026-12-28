@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 from botanical import BOTANICAL_PLATES
-from atlas import origin_map, harvest_calendar
+from atlas import BASES, origin_map, harvest_calendar
 from processing import PROCESS_PLATES
 from roasting import ROAST_PLATES
 from brewing import BREW_PLATES
@@ -106,6 +106,98 @@ def history_map(region):
     return figure(drawing, caption, height)
 
 
+def culture_map():
+    west, north, east, south, outline = BASES['world']
+    scale = 560 / (east - west)
+    height = round((north - south) * scale)
+    places = [
+        ('埃塞俄比亚', 38.75, 9.03, 304, 165),
+        ('阿拉伯咖啡', 54.38, 24.45, 389, 132),
+        ('土耳其', 28.98, 41.01, 356, 56),
+        ('维也纳', 16.37, 48.21, 318, 26),
+        ('巴黎', 2.35, 48.86, 238, 49),
+        ('米兰', 9.19, 45.46, 255, 99),
+        ('瑞典', 18.07, 59.33, 274, 18),
+        ('巴西', -46.63, -23.55, 161, 209),
+        ('美国', -90.07, 29.95, 88, 104),
+        ('日本喫茶店', 136.91, 35.18, 532, 61),
+        ('越南', 105.85, 21.03, 407, 83),
+        ('南洋咖啡店', 103.82, 1.35, 413, 175),
+        ('香港鸳鸯', 114.17, 22.32, 494, 142),
+        ('中国内地', 121.47, 31.23, 455, 48),
+        ('澳白', 144.96, -37.81, 515, 242),
+    ]
+    drawing = f'<rect width="560" height="{height}" fill="#d9e6df"/><path d="{outline}" fill="#f6efdd" stroke="#948969" stroke-width=".8"/>'
+    links = []
+    for index, (place, longitude, latitude, left, top) in enumerate(places, 1):
+        point = (longitude - west) * scale
+        level = (north - latitude) * scale
+        drawing += f'<path d="M{point} {level}L{left} {top}" stroke="#663922" stroke-width="1.5"/>'
+        drawing += f'<circle cx="{point}" cy="{level}" r="3" fill="#a44225" stroke="white"/>'
+        drawing += f'<circle cx="{left}" cy="{top}" r="14" fill="#21574c"/><text x="{left}" y="{top+6}" font-size="18" fill="white" text-anchor="middle">{index}</text>'
+        links.append(f'<a href="#chapter2-{index}">{index:02}　{place}</a>')
+    caption = '红点标出各节的代表地点，编号对应下方目录。底图：Natural Earth。'
+    return figure(drawing, caption, height) + '<div class="culture-key">' + ''.join(links) + '</div>'
+
+
+def kopi_guide():
+    menu = [('Kopi', '甜炼乳', '炼乳含糖'), ('Kopi O', '不加奶', '加糖'),
+            ('Kopi O Kosong', '不加奶', '不加糖'), ('Kopi C', '淡奶', '加糖'),
+            ('Kopi C Kosong', '淡奶', '不加糖')]
+    drawing = '<g font-size="18" text-anchor="middle">'
+    for left, title in [(172, '点单用语'), (350, '奶'), (478, '糖')]:
+        drawing += f'<text x="{left}" y="30">{title}</text>'
+    for index, (order, milk, sugar) in enumerate(menu):
+        top = 65 + index * 52
+        color = {'甜炼乳': '#ae7043', '淡奶': '#916039', '不加奶': '#462c20'}[milk]
+        drawing += f'<g transform="translate(0 {top})"><path d="M18 -24H542" stroke="#c8b89b"/>'
+        drawing += '<path d="M61 -7q26 -5 0 17M25 -8q0 26 19 26t19 -26Z" fill="#fffaf0" stroke="#35685b" stroke-width="2"/>'
+        drawing += f'<ellipse cx="44" cy="-8" rx="19" ry="5" fill="{color}"/>'
+        drawing += f'<text x="90" y="7" text-anchor="start" font-size="20">{order}</text>'
+        drawing += f'<text x="350" y="7">{milk}</text><text x="478" y="7">{sugar}</text></g>'
+    return figure(drawing + '</g>', '新加坡常见的五种点法。「不加糖」指调制时不另加糖。杯中颜色仅作示意。资料：新加坡旅游局。', 305)
+
+
+def early_drinks():
+    drawing = '<g transform="translate(85 116)" stroke="#744325" stroke-width="1.5">'
+    drawing += '<ellipse rx="65" ry="72" fill="#a0412a"/><ellipse rx="58" ry="65" fill="#e9ab63"/>'
+    for side in (-1, 1):
+        drawing += f'<g transform="scale({side} 1)">'
+        for offset, width, height, color in [(3, 47, 56, '#f5d899'), (6, 40, 51, '#d5b16e'), (9, 34, 46, '#b0bb84')]:
+            drawing += f'<path d="M{offset} -{height}a{width} {height} 0 0 1 0 {2*height}Z" fill="{color}"/>'
+        drawing += '</g>'
+    drawing += '</g><text x="85" y="218" text-anchor="middle">咖啡果纵剖</text>'
+    for start, level, name, method, color in [
+        ('126 67', 51, '干果皮', '加水煮', '#a0412a'),
+        ('113 136', 165, '咖啡豆', '略烘后加水煮', '#673d27')
+    ]:
+        drawing += f'<g transform="translate(0 {level})">'
+        drawing += f'<text x="224" y="7" text-anchor="middle" font-size="20">{name}</text>'
+        drawing += f'<text x="366" y="7" text-anchor="middle" font-size="19">{method}</text>'
+        drawing += '<path d="M265 0h31m138 0h26m-7 -5 7 5-7 5" fill="none" stroke="#826548" stroke-width="2"/>'
+        drawing += '<path d="M479 0Q481 29 503 29T527 0" fill="#fffaf0" stroke="#744325" stroke-width="2"/>'
+        drawing += f'<ellipse cx="503" rx="24" ry="6" fill="{color}"/></g>'
+        left, top = start.split()
+        drawing += f'<path d="M{left} {top}L166 {level}H186" stroke="#744325" stroke-width="2" fill="none"/>'
+        drawing += f'<circle cx="{left}" cy="{top}" r="4" fill="#744325" stroke="white"/>'
+    return figure(drawing, '阿尔皮诺在埃及记录的两种煮法：干果皮加水煮，或把咖啡豆略烘后再煮。果实薄层放大，杯中颜色仅作示意。', 237)
+
+
+def brazil_share():
+    drawing = '<g font-size="18"><rect x="148" y="15" width="16" height="16" fill="#246557"/><text x="172" y="30">巴西</text>'
+    drawing += '<rect x="301" y="15" width="16" height="16" fill="#dfb576"/><text x="325" y="30">其他产地合计</text>'
+    for index, (period, share) in enumerate([('1850 年', 50), ('19 世纪末五年', 70)]):
+        top = 52 + index * 60
+        drawing += f'<text x="132" y="{top+26}" text-anchor="end">{period}</text>'
+        left = 148
+        for amount, color, ink in [(share, '#246557', 'white'), (100-share, '#dfb576', '#462e1f')]:
+            width = amount * 3.9
+            drawing += f'<rect x="{left}" y="{top}" width="{width}" height="40" fill="{color}"/>'
+            drawing += f'<text x="{left+width/2}" y="{top+27}" text-anchor="middle" fill="{ink}">{amount}%</text>'
+            left += width
+    return figure(drawing + '</g>', '巴西占世界咖啡产量的份额（约数）。每条横柱代表相应时期的世界总产量。资料：克莱因、卢纳，Feeding the World，第 7–8 页。', 173)
+
+
 def introductions():
     events = [('1696、1699','印度马拉巴尔海岸 → 爪哇'),('1706','爪哇 → 阿姆斯特丹植物园'),
               ('1708','也门 → 波旁岛，初次引种失败'),('1714','阿姆斯特丹 → 巴黎'),
@@ -123,6 +215,14 @@ def introductions():
 def diagrams(key):
     if key in PROCESS_PLATES:
         return PROCESS_PLATES[key]()
+    if key == 'culture_map':
+        return culture_map()
+    if key == 'kopi_guide':
+        return kopi_guide()
+    if key == 'early_drinks':
+        return early_drinks()
+    if key == 'brazil_share':
+        return brazil_share()
     if key == 'redsea':
         return history_map('seas')
     if key == 'routes':

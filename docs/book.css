@@ -38,6 +38,15 @@ aside>:first-child,blockquote>:first-child{margin-top:0}
 aside>:last-child,blockquote>:last-child{margin-bottom:0}
 figure{margin:2em 0}
 .history div,.culture div,.waves div,.tree div,.origin div,.mill div{position:relative;overflow:hidden;aspect-ratio:2}
+#chapter2 h3::before{display:block;font-size:.65em;letter-spacing:.09em;color:var(--rust);margin-bottom:.35em}
+#chapter2-1::before{content:"一　非洲与西亚"}
+#chapter2-4::before{content:"二　欧洲"}
+#chapter2-8::before{content:"三　美洲"}
+#chapter2-10::before{content:"四　东亚与东南亚"}
+#chapter2-15::before{content:"五　大洋洲"}
+.culture-key{display:grid;grid-template-columns:repeat(3,1fr);gap:.45em .25em;font-size:.93em}
+.culture-key a{text-decoration:none}
+@media screen and (max-width:600px){.culture-key{grid-template-columns:repeat(2,1fr)}}
 .history img,.culture img,.waves img,.tree img,.origin img,.mill img{position:absolute;width:100%;height:300%;left:0}
 .culture img,.waves img,.tree img,.origin img,.mill img{transform:scale(1.016)}
 #chapter6 table{table-layout:fixed}
@@ -83,6 +92,12 @@ figure{margin:2em 0}
 .wave-line li:before{content:"";position:absolute;left:calc(-1.43em - 1px);top:.6em;width:.54em;height:.54em;background:var(--ink);border-radius:50%}
 .wave-line b{display:inline-block;min-width:3em;color:var(--ink);margin-right:.5em}
 .wave-line p{font-size:.82em;color:#785b43}
+.wave-card{border-block:1px solid #b89a73;background:#faf4e6;padding:.65em .9em;font-size:.91em}
+.wave-card figcaption{color:var(--pine);font-weight:bold;font-size:1.06em;margin:0 0 .4em}
+.wave-card dl{margin:0;display:grid;grid-template-columns:5.3em 1fr}
+.wave-card :is(dt,dd){margin:0;border-top:1px solid #dfcfb6;padding:.21em 0}
+.wave-card dt{color:#86512c;font-weight:bold}
+.wave-card.steps dd{text-align:right}
 #chapter3 table{table-layout:fixed}
 #chapter3 th:first-child{width:22%}
 #chapter3 th:nth-child(2){width:32%}
@@ -199,16 +214,26 @@ article{margin:4em auto}
 #chapter3 .scroll,#chapter3 .wave-line{break-inside:avoid}
 #chapter3 .wave-line{break-before:page;line-height:1.55}
 #chapter3 p{break-inside:avoid}
+#chapter3 #chapter3-1{break-before:auto}
+#chapter3 .wave-page{break-before:page;margin-top:0}
+#chapter3 .sources{break-before:page;line-height:1.26}
+#chapter3 .sources li{margin-bottom:.1em}
+#chapter3 .sources a{font-size:8.1pt;line-height:1.22}
 #chapter2{font-size:11.5pt;line-height:1.8}
 #chapter2 h3{break-before:page;margin:0 0 .55em}
 #chapter2 p{margin:.75em 0;break-inside:avoid}
 #chapter2 figure{margin:1em 0}
-#chapter2-13 ~ .culture{width:83%;margin:.6em auto}
-#chapter2 .sources{break-before:page}
+#chapter2 .culture-page{break-before:page;margin-top:0}
+#chapter2 h3 + h4{margin-top:.4em}
+#chapter2-1 ~ .history{width:84%;margin:.65em auto}
+#chapter2 .sources{break-before:page;line-height:1.26}
+#chapter2 .sources li{margin-bottom:.1em}
+#chapter2 .sources a{font-size:8.1pt;line-height:1.22}
 #chapter1{font-size:11.5pt;line-height:1.8}
 #chapter1 header{padding-top:1em}
 #chapter1 h2{margin-bottom:.6em}
 #chapter1 h3{margin:1em 0 .55em}
+#chapter1 #chapter1-4{break-before:page;margin-top:0}
 #chapter1 figure{margin:.85em 0}
 #chapter1 p{margin:.75em 0}
 #intro{font-size:10.5pt;line-height:1.5}
