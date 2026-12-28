@@ -52,7 +52,7 @@ query.oninput = () => {
       const chinese = entry.querySelector('b').textContent
       const english = entry.querySelector('i').textContent
       link.textContent = '术语　·　' + chinese + '　' + english
-      const names = [chinese, ...english.split(/ · | \/ /)]
+      const names = [chinese, ...chinese.split(/[（）]/), ...english.split(/ · | \/ /)]
       if (names.some(name => normalize(name) === keyword)) {
         definitions.append(link)
         return

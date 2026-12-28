@@ -129,8 +129,8 @@ def pipes():
     art += stroke('M423 201h73v40',RUST,5) + arrow('M496 219v34') + label(496,281,'蒸汽棒',20)
     art += label(143,70,'冲煮供水',20,BLUE) + label(140,229,'补水阀',20,BLUE)
     art += shape('M219 191L239 191L219 215L239 215Z',PAPER,BLUE)
-    art += stroke('M175 220L214 204',INK,1.4) + arrow('M235 257H263')
-    return panel(320,art,'共用一台泵的双锅炉水路示意。蓝绿线为水，棕线为蒸汽。补水阀按需开启，其他阀件省略。')
+    art += stroke('M175 220L219 204',INK,1.4) + arrow('M235 257H263') + arrow('M235 71H263')
+    return panel(320,art,'共用一台泵的双锅炉示意。蓝绿管路走水，棕色管路走蒸汽。箭头表示各路开启时的流向，补水阀只在需要补水时打开。')
 
 
 def heat():
@@ -297,7 +297,7 @@ def length():
         left = 96+index*184
         art += move(vessel(0,0,DARK,mass*2,1.25),left,165)
         art += label(left,206,f'{name} {mass} 克',21) + label(left,244,f'1∶{mass/18:g}',22,RUST)
-    return panel(270,art,'三次试冲，各用 18 克粉。杯中液面示意出液多少，比例按质量计算，不是饮品名称的分界线。')
+    return panel(270,art,'三次试冲各用 18 克粉，液面表示出液量。图中的粉液比按质量计算，各店对短萃、长萃的划分未必相同。')
 
 
 def dilution():
@@ -315,7 +315,7 @@ def adjust():
 
 def fine():
     art = stroke('M72 51V230H510',PINE)
-    art += label(82,34,'萃取率',21) + label(112,263,'较粗') + label(476,263,'较细')
+    art += label(102,34,'入杯萃取率',21) + label(112,263,'较粗') + label(476,263,'较细')
     art += stroke('M100 205Q262 93 487 53',BLUE,4) + label(373,49,'均匀流动模型',20,BLUE)
     art += stroke('M100 205Q302 51 482 173',RUST,4) + label(388,202,'试验趋势',20,RUST)
     return panel(285,art,'据卡梅伦等人的研究画出两种变化趋势，非原始数据。横向从粗到细，不对应磨豆机刻度。')
@@ -365,7 +365,7 @@ def temp():
         left = 56+step*90
         art += stroke(f'M{left} 94v41',INK) + label(left,169,f'{30+10*step} ℃',20)
     art += stroke('M236 91v-16h90v16',PINE) + label(280,219,'比较气泡分布、质地和稳定性',21)
-    return panel(246,art,'绿色标出该试验中表现较好的 50 至 60 ℃ 区间，指奶温，不是蒸汽温度。')
+    return panel(246,art,'绿色标出这项试验中巴氏杀菌奶发泡表现较好的 50 至 60 ℃ 区间，指奶温，不是蒸汽温度。')
 
 
 def pitcher(left, top, nozzle, mode):

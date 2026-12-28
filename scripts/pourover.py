@@ -72,7 +72,7 @@ def kettle():
 def path():
     art = move(cone(21), 191, 23, .97) + move(vessel(0,0,'#955028',58),191,279,.91)
     art += stroke('M191 6V54', BLUE, 5) + stroke('M191 155V229', COFFEE, 3)
-    for start, end, title in [(211,56,'热水'),(219,86,'咖啡粉'),(213,116,'滤纸'),(206,176,'滴下的咖啡液'),(250,254,'分享壶')]:
+    for start, end, title in [(211,56,'热水'),(219,86,'咖啡粉'),(214,116,'滤纸'),(191,176,'滴下的咖啡液'),(239,254,'分享壶')]:
         art += stroke(f'M{start} {end}H329', INK, 1.5) + label(350,end+7,title,22,PINE,'start')
     return figure(1,302,art,'手冲的水路。水穿过粉层和滤纸，咖啡液从底孔滴进壶里。')
 
@@ -145,7 +145,7 @@ def filter_guide(model):
         art += circle(414,131,23,COFFEE)
     elif model == 'switch':
         for top, lift in [(35,0),(149,26)]:
-            art += shape(f'M326 {top}h163v62h-62v-20h-39v20h-62Z',WATER,'none')
+            art += shape(f'M326 {top}h163v61H326Z',WATER,'none')
             art += stroke(f'M326 {top+61}h62v19M427 {top+80}v-19h62',PINE,6)
             art += circle(408,top+42-lift,27,'#91a5a5',PINE) + circle(400,top+32-lift,6,PAPER)
             art += label(521,top+52,'开' if lift else '关',21)
@@ -311,8 +311,8 @@ def card():
 
 def steps():
     art = ''
-    for index, (time, title, level) in enumerate([('0:10','浇湿',0),('0:40','等排气',0),('1:00','第二注',15),
-                                                   ('1:20','等水落',38),('1:40','第三注',10),('移杯','露出粉面',0)]):
+    for index, (time, title, level) in enumerate([('0:10','注到 45 克',0),('0:40','闷蒸结束',0),('1:00','到 140 克',15),
+                                                   ('1:20','停顿结束',38),('1:40','到 240 克',10),('移杯','露出粉面',0)]):
         left, top = 98+182*(index%3), 12+170*(index//3)
         art += move(cone(level),left,top+28,.64)
         if index in (0,2,4):
@@ -321,7 +321,7 @@ def steps():
             for offset in range(5):
                 art += circle(left+offset*10-20,top+52+offset%2*5,4,PAPER,INK)
         art += label(left,top+150,time+'  '+title,20)
-    return figure(17,356,art,'顺着每一行从左向右读。蓝色是粉层上方的水，水位只作示意。')
+    return figure(17,356,art,'从第一滴水碰到粉时计时。各图标的是这一步结束的时刻，水量为累计值。蓝色水位只作示意。')
 
 
 def pulse():
@@ -448,7 +448,7 @@ def diagnose():
         ('边缘有干粉','扩大第一圈','湿润范围'),
         ('摇晃后流得慢','少摇一次','排水时间'),
         ('换水后偏酸','换回原水','酸感')],
-        [198,174,164],'表中动作是可尝试的改动，不是对成因的判断。',43)
+        [198,174,164],'同一种现象可能有几种成因。每次只改一项，便于比较前后两杯。',43)
 
 
 def resize():

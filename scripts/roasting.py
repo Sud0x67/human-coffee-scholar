@@ -83,7 +83,7 @@ def drum():
     for angle in (10, 100, 190, 280):
         art += f'<path d="M180 39l27 30" stroke="#715035" stroke-width="9" transform="rotate({angle} 180 180)"/>'
     for index, (left, top) in enumerate([(57,220),(70,244),(85,258),(103,272),(125,280),(147,299),(173,297),
-                                         (191,295),(215,279),(86,232),(105,240),(122,253),(145,267),(170,271),(103,209),
+                                         (191,309),(215,279),(86,232),(105,240),(122,253),(145,267),(170,271),(103,209),
                                          (94,172),(77,131),(104,115),(125,150),(141,189),(153,227)]):
         art += bean(left, top, 3+index%3, .23, index*49)
     art += stroke('M66 190Q60 141 91 99Q122 80 158 159', RUST, 2, True)
@@ -92,7 +92,7 @@ def drum():
     for distance in [0, 14, 28]:
         art += stroke(f'M{217+distance} 70l-12 12l7 8l-15 17', RUST, 2, True)
     for top, path, title, note in [(66,'M246 89L320 51H359','辐射','高温筒壁'),(184,'M272 193H361','对流','热空气流动'),
-                                    (296,'M163 314L327 290H359','传导','接触筒壁')]:
+                                    (296,'M191 319L327 290H359','传导','接触筒壁')]:
         art += stroke(path, '#796447', 1.5)
         art += label(445, top, title, 25) + label(445, top+32, note, 20, RUST)
     return drawing(2, 362, art, '滚筒横截面示意。抄板带起豆子，图中热风箭头只表示局部流动。')
@@ -226,7 +226,8 @@ def molecules(second=False):
         if formula.startswith(('(', 'CH')):
             art += label(157, center+7, formula, 22, RUST)
         else:
-            art += f'<g transform="translate(133 {center-8 if formula == "maltol" else center})">{ring(formula)}</g>'
+            offset = {'maltol': -16, 'guaiacol': 16}.get(formula, 0)
+            art += f'<g transform="translate(133 {center+offset})">{ring(formula)}</g>'
         art += label(417, center-7, title, 20) + label(417, center+32, scent, 22, RUST)
     note = '结构简式与常见气味联想。气味会随浓度和介质改变。' if not second else '环上的折点代表碳原子，杂原子另标。愈创木酚的苯环用内圆表示。'
     return drawing(10 if second else 9, 3*step, art, note)

@@ -293,11 +293,11 @@ def bypass():
         art += f'<g transform="translate({left} 10)">'
         art += shape('M-100 38H100L14 168H-14Z', WATER)
         art += shape('M-61 96H61L14 168H-14Z', AMBER)
-        art += stroke('M-116 34L-20 184H20L116 34', PINE, 3)
+        art += stroke('M-116 34L-20 184M20 184L116 34', PINE, 3)
         art += vessel(0,265,'#bc8358',66,.68)
         art += arrow('M0 18V208') + '</g>'
-    art += arrow('M194 18V81L220 95L153 200V228')
-    art += arrow('M539 24V182L459 203V236')
+    art += arrow('M194 18V78L220 90L155 188V228')
+    art += arrow('M539 24V182L445 194V236')
     art += label(142,321,'从滤纸侧面流走') + label(418,321,'直接加进壶里')
     return figure(16, 348, art, '左图的边路绕过了粉层，右图在冲煮后兑水。中央箭头表示穿过咖啡粉的水。')
 
@@ -324,7 +324,7 @@ def buffer():
             center = left+(index-(count-1)/2)*18
             art += shape(f'M{center} 143q-13 22 0 22q13 0 0 -22Z',AMBER)
         art += label(left,301,note)
-    return figure(18, 326, art, '用同一浓度的酸液，将等体积的水滴定到相同的酸性终点。滴数仅作示意。')
+    return figure(18, 326, art, '用同一浓度的酸液，每滴等量，将等体积的水滴定到相同的酸性终点。滴数仅作示意。')
 
 
 def heat():

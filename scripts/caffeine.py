@@ -156,12 +156,12 @@ def anatomy():
     art += shape('M290 224C296 196 349 203 348 235C347 283 297 277 283 256Q310 252 290 224Z',ROSE)
     art += shape('M200 233Q204 194 293 214Q296 244 213 265Z',RUST)
     art += shape('M277 177C242 148 257 128 280 150C309 123 326 164 277 193Z','#ae4d35')
-    art += stroke('M296 147Q323 105 300 76M266 164Q205 165 222 211',RUST,5)
-    art += arrow('M231 193Q237 181 253 174')+arrow('M308 112L303 84')
+    art += stroke('M296 147Q323 105 300 76M222 216Q205 165 266 164',RUST,4)
+    art += arrow('M223 181Q235 164 260 164')+arrow('M309 106L301 79')
     gut = 'M288 260Q235 263 228 284H319Q340 294 318 305H235Q211 315 236 326H318Q332 341 313 348H243'
     art += stroke(gut,INK,19)+stroke(gut,'#ecc5a0',14)+stroke('M236 311Q191 297 234 241',BLUE,5)
-    art += arrow('M215 282Q217 268 230 251')
-    for left,top,stop,title in [(245,54,109,'大脑'),(260,153,109,'心脏'),(221,230,109,'肝脏'),(209,283,109,'门静脉'),(276,115,449,'食管'),(326,227,449,'胃'),(313,327,449,'小肠')]:
+    art += arrow('M219 286Q215 273 224 259')
+    for left,top,stop,title in [(245,54,109,'大脑'),(260,153,109,'心脏'),(221,230,109,'肝脏'),(217,283,109,'门静脉'),(276,115,449,'食管'),(326,227,449,'胃'),(313,327,449,'小肠')]:
         art += stroke(f'M{left} {top}H{stop}',INK)+circle(left,top,4,INK)+label(63 if stop<200 else 498,top+7,title)
     return 410,art,'箭头示意血流方向。小肠吸收的咖啡因经门静脉先到肝脏。图中省去肺循环等环节。'
 
@@ -225,7 +225,7 @@ def human(key):
             art += circle(318,top,8,RUST)
         art += arrow('M341 47V206')+label(245,42,'咖啡因',19,RUST)
         art += label(449,217,'紧密连接',20)+stroke('M390 203L368 153',INK)
-        return 249,art,'红点表示咖啡因。它能穿过内皮细胞，不必从两个细胞之间挤过去。'
+        return 249,art,'红点表示咖啡因。箭头穿过内皮细胞，右侧标出相邻细胞间的紧密连接。'
     if key=='process':
         art = box(362,12,167,241,GLASS)+label(218,46,'清醒')+label(447,46,'睡眠')
         art += stroke('M37 137H524M37 254H524',INK)
@@ -284,7 +284,7 @@ def human(key):
                 art += label(left,top+6,'H' if missing==site else 'CH₃',17)
         for row,name in enumerate(['咖啡因','副黄嘌呤','可可碱','茶碱']):
             art += label(118,84+row*54,name)+label(468,84+row*54,['—','3 位','1 位','7 位'][row],22,RUST)
-        return 276,art,'读作三条从咖啡因出发的支路。蓝色表示原来的甲基被氢取代。'
+        return 276,art,'后三行分别列出咖啡因脱去一个甲基后的产物。蓝色标出甲基被氢取代的位置。'
     if key=='kidney':
         return card([('血液中','咖啡因和代谢产物可以同时存在'),('肝脏中','副黄嘌呤等还会继续转化'),('尿液中','以代谢产物为主，原形占少数')],
                     '测定咖啡因浓度和测定全部代谢产物，回答的是不同问题。')
@@ -380,7 +380,7 @@ def daily(key):
                 for col in range(3):
                     art += bean(center+44*(col-1),56+row*61,5 if row>=index else 1,.52,23)
             art += label(center,193,name)
-        return 217,art,'用两种颜色区分豆子。实际外观并不能可靠地辨认低因豆。'
+        return 217,art,'图中用两种颜色区分普通豆和低因豆。实际挑选时，单看豆子的外观很难分辨。'
     if key=='limits':
         art = ''
         for index,(name,value) in enumerate([('健康成人 · 单次',200),('健康成人 · 全天分次',400),('孕期或哺乳期 · 全天',200)]):
@@ -442,11 +442,12 @@ def decaf(key):
             art += arrow('M438 69V42H535')+label(438,29,'CO₂ 回流',20)
             art += arrow('M23 254H121V226')+label(112,285,'回流的 CO₂',20)
             art += label(342,157,'吸收塔',19)
-            art += stroke('M515 93V127H477M477 181H515V250l-8 -12m8 12l8 -12',BLUE,3)+label(515,77,'水',20,BLUE)
-            art += stroke('M477 127l10 -8m-10 8l10 8',BLUE,3)
+            art += stroke('M516 64H462V101l-7 -11m7 11l7 -11M462 193V239H516V254l-7 -11m7 11l7 -11',BLUE,3)+label(515,90,'水',20,BLUE)
+            art += stroke('M462 111V183l-7 -11m7 11l7 -11',BLUE,3)
+            art += arrow('M438 187V106')+arrow('M121 187V106')
             art += label(464,285,'含咖啡因的水',18,BLUE)
         return 309,art,('提取液循环，生豆留在左槽，活性炭留在右侧过滤器中。' if water else
-                        '二氧化碳在两只容器中都向上流。水从吸收塔顶往下流，带走咖啡因。')
+                        '本例中，二氧化碳（棕箭头）在两只容器中都向上流。水（蓝箭头）从塔顶向下流，带走咖啡因（红点）。')
     if key=='phase':
         art = shape('M279 27H526V126H279Z',WATER,'none')
         art += stroke('M60 22V263H525',PINE,3)
@@ -482,7 +483,7 @@ def evidence(key):
                        '三周共同准备期后随机分组，比较随后九周的血脂变化。')
     if key=='outcomes':
         return card([('2 型糖尿病','低因咖啡也观察到负相关'),('部分肝病','分清肝纤维化、肝硬化等结局'),('帕金森病','发病风险和患病后的进展不同')],
-                    '看清研究的具体结局。图中列的是观察线索，不是治疗用途。')
+                    '这些研究观察的是饮用习惯与疾病的关系，不能据此判断咖啡能否治病。')
     if key=='design':
         art = ''
         for index,title in enumerate(['随机分配饮料','按既有习惯分组']):
@@ -505,7 +506,7 @@ def evidence(key):
             art += stroke(f'M{left} 152v6',INK)+label(left,185,f'{.7+num/10:.1f}',20)
         art += stroke('M159 97H258M159 88V106M258 88V106',BLUE,4)+circle(203,97,8,RUST)+label(203,74,'0.83',21)
         art += label(464,82,'参照组',20)+label(280,223,'95% 置信区间　0.79～0.88',21,BLUE)
-        return 248,art,'每天三至四杯与不喝相比。点表示合并估计值，横线表示置信区间。'
+        return 248,art,'以不喝咖啡的人为参照。圆点是每天喝三至四杯那组的合并风险估计值，横线表示置信区间。'
     if key=='journal':
         return card([('喝的时候','几点、哪一种、喝了多少'),('睡前','当天还喝过什么，有没有午睡'),('次日醒来','大概何时入睡，醒来感觉如何')],
                     '不必为了记录而增加摄入量，也不用半夜盯着钟看。')

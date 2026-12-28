@@ -283,8 +283,9 @@ def detail(letter, heading, note):
     elif letter == 'd':
         artwork += cherry(56, 79, scale=.64) + cherry(154, 79, scale=.64) + caption(105, 86, '→', 25)
     elif letter == 'e':
-        for left, color, temperature in [(60,'#a64e29','48 ℃'), (150,'#376e68','4 ℃')]:
-            artwork += f'<path d="M{left} 30v54" stroke="{color}" stroke-width="14" stroke-linecap="round"/>'
+        for left, color, temperature, level in [(60,'#a64e29','48 ℃',34), (150,'#376e68','4 ℃',70)]:
+            artwork += f'<path d="M{left} 27V84" stroke="#d4c9af" stroke-width="14" stroke-linecap="round"/>'
+            artwork += f'<path d="M{left} {level}V84" stroke="{color}" stroke-width="10" stroke-linecap="round"/>'
             artwork += f'<circle cx="{left}" cy="87" r="15" fill="{color}"/>'
             artwork += caption(left, 137, temperature, 24)
     elif letter == 'f':
@@ -386,7 +387,7 @@ PROCESS_PLATES = {
     'carbonic': lambda: detail('b', '二氧化碳与整果', '气体环境与果实形态'),
     'starter': lambda: detail('c', '出芽的酵母', '放大示意，细胞大小不按比例'),
     'doubleferment': lambda: detail('d', '同一批整果，两段发酵', '例：拉丘梅卡的 777 批次'),
-    'thermal': lambda: detail('e', '先热洗，后冷却', '标示水温，非种子内部温度'),
+    'thermal': lambda: detail('e', '先热洗，后冷却', '数字为清洗用水的温度，非豆温。液柱高度仅作示意。'),
     'addition': lambda: detail('f', '带胶豆与西番莲果实', '例：米兰庄园的共发酵批次'),
     'aroma': lambda: detail('g', '肉桂香与肉桂', '感官描述和实际用料须分开记'),
     'dryers': dryers, 'screens': screens,

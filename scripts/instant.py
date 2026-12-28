@@ -131,13 +131,13 @@ def factory(key):
         art += label(418,38,'热风') + arrow('M391 31H315V96')
         for row in range(1,10):
             for offset in range(-row,row+1):
-                spread = min(83,row*12,157-row*10)
+                spread = min(83,row*12,207-row*18)
                 art += circle(250+offset*spread/row,76+row*18+(offset%2)*6,5-row*.31,AMBER if row<5 else COFFEE)
-        art += arrow('M239 292v28') + label(309,316,'粗粉')
+        art += arrow('M250 286v34') + label(309,316,'粗粉')
         art += arrow('M350 166H432V193') + label(436,143,'含尘排风')
         art += shape('M412 197H478V231L451 271H439L412 231Z',METAL)
-        art += arrow('M467 196H522V171') + label(473,302,'回收细粉')
-        art += label(72,98,'雾化喷嘴')+stroke('M85 108L235 74',INK)+label(74,212,'干燥区')+stroke('M116 204H167',INK)
+        art += arrow('M467 196H522V171') + arrow('M445 271V305') + label(445,330,'回收细粉')
+        art += label(72,98,'雾化喷嘴')+stroke('M85 108L243 72',INK)+label(74,212,'干燥区')+stroke('M116 204H167',INK)
         return 340,art,'并流喷雾干燥塔与细粉分离器。图中省去风机和回粉管路。'
     if key == 'drop':
         stages = []
@@ -309,7 +309,7 @@ def capsule(key):
     if key=='explode':
         art = move(shell(),247,82,1.22)+move(grit(-63,-21,126,42,14),247,192)
         art += oval(247,275,106,14,METAL)
-        for top,left,name in [(53,325,'杯身'),(135,350,'凸缘'),(190,312,'研磨粉'),(275,353,'封口膜')]:
+        for top,left,name in [(53,315,'杯身'),(135,350,'凸缘'),(190,302,'研磨粉'),(275,353,'封口膜')]:
             art += stroke(f'M{left} {top}H414',INK)+label(474,top+7,name)
         art += label(69,42,'进水端',20,BLUE)+arrow('M69 56V260')+label(69,292,'出液端',20)
         return 316,art,'压力式研磨咖啡胶囊的分解图。按水流方向摆放，宽口朝下。'
@@ -334,7 +334,7 @@ def capsule(key):
         for index,(name,tint) in enumerate([('外层 · 支撑',SAND),('中间层 · 阻隔',BLUE),('内层 · 热封',METAL)]):
             top = 45+index*53
             art += shape(f'M42 {top}l86 -24h186l-86 24Z',tint)
-            art += stroke(f'M290 {top-10}H358',INK)+label(447,top-3,name)
+            art += stroke(f'M253 {top-10}H358',INK)+label(447,top-3,name)
         art += label(150,204,'包装内部',20,COFFEE)
         return 230,art,'一种多层膜的功能分工。实际包装还可能有黏合层和涂层。'
     if key=='machine':
@@ -417,7 +417,7 @@ def guide(key):
             center = 60+index*88
             art += move(shape('M-37 -36H37L29 42H-29Z',tint)+box(-40,-45,80,14,PAPER)
                         +label(0,23,str(index+1),34,PAPER),center,92)
-        return 184,art,'三顿半数字系列的识别方式。配色示意，不是统一的烘焙色标。'
+        return 184,art,'三顿半数字系列。图中配色仅供辨认编号，不能用来比对咖啡豆的烘焙度。'
     if key=='cost':
         art = ''
         for index in range(5):

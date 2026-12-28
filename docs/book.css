@@ -285,9 +285,10 @@ a{text-decoration:none}
 .tasting-sheet label{font-size:10pt;padding:0 5pt;min-height:32pt}
 .tasting-sheet textarea{border:0;border-left:1px solid #c8b99f;height:31pt;line-height:14pt;resize:none}
 }
-:is(#chapter13,#chapter14) .sources{line-height:1.32}
-:is(#chapter13,#chapter14) .sources li{margin-bottom:.18em}
-:is(#chapter13,#chapter14) .sources a{font-size:8.1pt;line-height:1.22}
+:is(#chapter1,#chapter4,#chapter13,#chapter14) .sources{line-height:1.32}
+:is(#chapter1,#chapter4,#chapter14) .sources li{margin-bottom:.18em}
+#chapter13 .sources li{margin-bottom:.08em}
+:is(#chapter1,#chapter4,#chapter13,#chapter14) .sources a{font-size:8.1pt;line-height:1.22}
 #chapter12 .sense-pair{break-inside:avoid}
 @media print{
 #chapter12 .sense-pair .botany svg{max-height:96pt}

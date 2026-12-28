@@ -80,7 +80,7 @@ def history_map(region):
                   ('摩卡港',43.25,13.32,12,-4),('吉达',39.17,21.49,-36,-10),
                   ('麦加',39.83,21.42,10,8),('亚丁',45.03,12.8,12,15)]
         drawing += '<g font-size="20"><text x="42" y="258">南苏丹</text><text x="258" y="342">埃塞俄比亚</text><text x="403" y="160">也门</text><text x="392" y="47">阿拉伯半岛</text><text x="426" y="262" fill="#326478">亚丁湾</text><text transform="translate(261 121) rotate(55)" fill="#326478">红 海</text></g>'
-        caption = '红海两岸的咖啡产地与港口。底图：Natural Earth。'
+        caption = '红海周边的高原、城市与港口。博马高原的圆点只标示大致位置。底图：Natural Earth。'
     else:
         labels = [('阿姆斯特丹',4.9,52.37,10,-4),('巴黎',2.35,48.86,10,16),
                   ('苏里南',-55.2,5.85,-58,23),('卡宴',-52.33,4.93,11,6),
@@ -99,7 +99,7 @@ def history_map(region):
             drawing += f'<polyline points="{points}" fill="none" stroke="{color}" stroke-width="2" stroke-dasharray="4 3"/>'
             drawing += f'<g fill="{color}"><text x="18" y="{baseline}">{family}</text><text x="96" y="{baseline}">{route.replace(" ", " → ")}</text></g>'
         height = 378
-        caption = '虚线表示引种关系，不代表实际航线。底图：Natural Earth。'
+        caption = '区域用代表点标示。虚线表示引种关系，不代表实际航线。资料：世界咖啡研究组织。底图：Natural Earth。'
     for name, longitude, latitude, dx, dy in labels:
         left, top = project(longitude, latitude)
         drawing += f'<circle cx="{left}" cy="{top}" r="4" fill="#953919" stroke="white"/><text x="{left+dx}" y="{top+dy}" stroke="#faf6eb" stroke-width="3" paint-order="stroke">{name}</text>'

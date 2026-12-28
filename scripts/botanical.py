@@ -140,7 +140,7 @@ def layers():
         row, column = divmod(index, 3)
         drawing += label(94+column*186, 215+row*242, title, english)
     drawing += '<path d="M20 260H540" stroke="#ad905c" stroke-dasharray="3 4"/>'
-    return plate('layers', 2, 497, drawing, '逐层拆解。上排从整果剥到带壳豆，下排只取其中一粒展示。')
+    return plate('layers', 2, 497, drawing, '上排从整果剥到带壳豆，下排取一粒剥去硬壳，再揭开银皮。图示各层的位置，不是加工顺序。')
 
 
 def cross_seed(round_bean=False):
