@@ -9,7 +9,7 @@ async function printBook() {
   const browser = await chromium.launch({channel:'chrome'})
   try {
     const page = await browser.newPage()
-    await page.goto(pathToFileURL(resolve(__dirname,'docs/index.html')).href)
+    await page.goto(pathToFileURL(resolve(__dirname,'../docs/index.html')).href)
     await page.evaluate(async () => {
       await Promise.all(Array.from(document.images, image => {
         image.loading = 'eager'
@@ -44,7 +44,7 @@ print(json.dumps({key.lstrip('/'): book.get_destination_page_number(dest)+1
         return stable
       }, pages)
       if (stable) {
-        writeFileSync(resolve(__dirname,'docs/book.pdf'), pdf)
+        writeFileSync(resolve(__dirname,'../docs/book.pdf'), pdf)
         return
       }
     }

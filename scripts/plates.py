@@ -70,7 +70,7 @@ def history_map(region):
     def project(longitude, latitude):
         return round((longitude-west)*scale, 1), round((north-latitude)*scale, 1)
 
-    land = json.loads(Path(__file__).with_name('coastlines.json').read_text())[region]
+    land = json.loads((Path(__file__).resolve().parents[1] / 'data/coastlines.json').read_text())[region]
     drawing = f'<rect width="560" height="{height}" fill="#dce9e6"/>'
     for ring in land:
         points = ' '.join('%g,%g' % project(*point) for point in ring)

@@ -4,7 +4,7 @@ import re
 from plates import diagrams
 from ratios import guide
 
-root = Path(__file__).resolve().parent
+root = Path(__file__).resolve().parents[1]
 sources = root / 'manuscript'
 public = root / 'docs'
 parts = {1: '咖啡与人类', 4: '从咖啡树到咖啡豆', 8: '冲煮与品鉴'}

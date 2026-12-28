@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 
 
-BASES = {key: data for key, *data in json.loads(Path(__file__).with_name('atlas_paths.json').read_text())}
+BASES = {key: data for key, *data in json.loads((Path(__file__).resolve().parents[1] / 'data/atlas_paths.json').read_text())}
 PLACES = {
     'world': ('世界咖啡带。浅黄色标出南北回归线之间的纬度，圆点为部分产地。', [
         ('科纳', -155.9, 19.5, 46, 57), ('安提瓜', -90.73, 14.56, 136, 80),

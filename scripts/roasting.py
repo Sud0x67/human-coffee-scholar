@@ -268,7 +268,7 @@ def bitter():
 
 
 def profile(rate=False):
-    log = json.loads(Path(__file__).with_name('haiti_roast.json').read_text())
+    log = json.loads((Path(__file__).resolve().parents[1] / 'data/haiti_roast.json').read_text())
     samples = [(seconds, (temp-32)/1.8) for seconds, temp in log['samples']]
     start, stop = [samples[index-log['first_index']] for index in log['first_crack']]
     end = samples[-1]

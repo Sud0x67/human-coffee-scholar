@@ -18,15 +18,22 @@
 | 用途 | 位置 |
 | --- | --- |
 | 阅读与发布 | [网页版](docs/index.html)、[A5 版 PDF](docs/book.pdf)；`docs/` 还含样式、交互脚本和发布用图片 |
-| 修改书稿 | [章节与附录](manuscript/)、[封面与序](layout.html)、[附录 C](ratios.py) |
+| 修改书稿 | [章节与附录](manuscript/)、[封面与序](layout.html)、[附录 C](scripts/ratios.py) |
 | 写作与审稿 | [编辑约定](AGENTS.md)、[提示词与样本](editorial/README.md) |
-| 绘图 | [原始插画](images/原始插画/)、[图表入口](plates.py)、同级绘图模块和 JSON 数据 |
+| 绘图 | [原始插画](images/原始插画/)、[图表入口](scripts/plates.py) 与同目录的绘图模块 |
+| 图表数据 | [data/](data/) 中的产区地图、海岸线及烘焙记录 |
+| 构建 | [网页生成脚本](scripts/build.py)、[PDF 导出脚本](scripts/print.cjs) |
 | 历史资料 | [旧版单页、早期策划与品牌案例](archive/)，不参与构建 |
 | 本地校样 | `.review/`，含未入库的审阅记录、校样及工具，不随书发布 |
 
-## 编辑
+## 本地构建
 
-- 分章稿位于 `manuscript/`。附录 C 的配比图及文字由 `ratios.py` 生成，其他插图与曲线见 `docs/` 和 `plates.py`。
-- 修改后运行 `python3 build.py` 生成网页。用浏览器打开 `docs/index.html` 可离线阅读。外部参考文献需要联网。
-- 先生成网页，再运行 `node print.cjs` 导出 A5 版 `docs/book.pdf`。需要 Chrome、Node.js 的 Playwright 和 Python 3 的 pypdf。脚本按 PDF 内部链接自动回填目录和末页索引页码，完成后检查分页。
+在仓库根目录运行。生成网页只需 Python 3；导出 PDF 还需 Chrome、Node.js、Playwright 和 Python 的 pypdf。
+
+```sh
+python3 scripts/build.py
+node scripts/print.cjs
+```
+- 用浏览器打开 `docs/index.html` 可离线阅读。外部参考文献需要联网。
+- PDF 导出时会按内部链接回填目录和索引页码，完成后检查 `docs/book.pdf` 的分页。
 - GitHub Pages 从 `master` 分支的 `docs/` 目录发布。
