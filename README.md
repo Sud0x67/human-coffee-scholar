@@ -13,10 +13,20 @@
 
 全书十四章已收录。第十四章《咖啡因与人体》含半衰期示例、网页版咖啡因剩余量计算器和七日饮用记录。
 
+## 文件导航
+
+| 用途 | 位置 |
+| --- | --- |
+| 阅读与发布 | [网页版](docs/index.html)、[A5 版 PDF](docs/book.pdf)；`docs/` 还含样式、交互脚本和发布用图片 |
+| 修改书稿 | [章节与附录](manuscript/)、[封面与序](layout.html)、[附录 C](ratios.py) |
+| 写作与审稿 | [编辑约定](AGENTS.md)、[提示词与样本](editorial/README.md) |
+| 绘图 | [原始插画](images/原始插画/)、[图表入口](plates.py)、同级绘图模块和 JSON 数据 |
+| 历史资料 | [旧版单页、早期策划与品牌案例](archive/)，不参与构建 |
+| 本地校样 | `.review/`，含未入库的审阅记录、校样及工具，不随书发布 |
+
 ## 编辑
 
 - 分章稿位于 `manuscript/`。附录 C 的配比图及文字由 `ratios.py` 生成，其他插图与曲线见 `docs/` 和 `plates.py`。
 - 修改后运行 `python3 build.py` 生成网页。用浏览器打开 `docs/index.html` 可离线阅读。外部参考文献需要联网。
 - 先生成网页，再运行 `node print.cjs` 导出 A5 版 `docs/book.pdf`。需要 Chrome、Node.js 的 Playwright 和 Python 3 的 pypdf。脚本按 PDF 内部链接自动回填目录和末页索引页码，完成后检查分页。
-- 根目录的 `index.html` 是旧稿。审阅新版请打开 `docs/index.html` 或 `docs/book.pdf`。
 - GitHub Pages 从 `master` 分支的 `docs/` 目录发布。
