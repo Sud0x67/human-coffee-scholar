@@ -62,6 +62,34 @@ def internodes():
     return figure(drawing, '两段主干各有四对叶，括号标出一个节间。为方便比较，把各对叶片画在同一平面上。', 248)
 
 
+def arabica_range():
+    west, north, scale = 31.5, 10.5, 560 / 12
+    atlas_west, atlas_north, atlas_east, _, borders = BASES['africa']
+    zoom = scale * (atlas_east - atlas_west) / 560
+    drawing = '<svg width="560" height="420" overflow="hidden"><image href="arabica-relief.png" width="560" height="420"/>'
+    drawing += f'<g transform="translate({(atlas_west-west)*scale} {(north-atlas_north)*scale}) scale({zoom})">'
+    drawing += f'<path d="{borders}" stroke="#786043" fill="none" stroke-width=".45" stroke-dasharray="2 1"/>'
+    drawing += f'<path d="{BASES["lakes"][-1]}" fill="#92bec2" stroke="#558980" stroke-width=".35"/></g>'
+    drawing += '<g font-size="19" stroke="#f7efdc" stroke-width="4" stroke-linejoin="round" paint-order="stroke">'
+    drawing += '<text x="23" y="148">南苏丹</text><text x="151" y="56">埃塞俄比亚高原</text><text x="260" y="343">肯尼亚</text>'
+    drawing += '<text transform="translate(278 255) rotate(-62)" fill="#644827" letter-spacing="5">东非大裂谷</text>'
+    drawing += '<text x="512" y="46">北</text><path d="M522 55v36" stroke="#123e2e" stroke-width="2"/><path d="M522 51l-6 16 6-4 6 4Z" stroke="none"/>'
+    sites = [
+        ('卡法森林', 36.056, 7.37, 0, -15, 'middle', False),
+        ('哈雷纳森林', 39 + 44/60, 6 + 24/60, 12, 7, 'start', False),
+        ('博马高原', 34 + 26/60, 6 + 6/60, -12, 6, 'end', False),
+        ('马萨比特山', 37 + 58/60, 2 + 16/60, 13, 7, 'start', True),
+    ]
+    for name, longitude, latitude, dx, dy, anchor, disputed in sites:
+        left, top = (longitude-west)*scale, (north-latitude)*scale
+        drawing += f'<g transform="translate({left:.1f} {top:.1f})">'
+        drawing += '<circle r="7" fill="#fffaf0" stroke="#953919" stroke-width="3"/>' if disputed else '<circle r="7" fill="#953919" stroke-width="2"/>'
+        drawing += f'<text x="{dx}" y="{dy}" text-anchor="{anchor}" font-weight="bold">{name}</text></g>'
+    drawing += '</g></svg><g font-size="18"><circle cx="26" cy="445" r="7" fill="#953919"/><text x="42" y="451">原生分布代表地点</text>'
+    drawing += '<circle cx="285" cy="445" r="7" fill="#fffaf0" stroke="#953919" stroke-width="3"/><text x="301" y="451">是否原生尚有争议</text></g>'
+    return figure(drawing, '地形：Mapzen Terrain Tiles；国界与湖泊：Natural Earth。', 469)
+
+
 def history_map(region):
     regional = region == 'seas'
     west, north, span = (22, 26, 34) if regional else (-93, 64, 215)
@@ -223,6 +251,8 @@ def diagrams(key):
         return early_drinks()
     if key == 'brazil_share':
         return brazil_share()
+    if key == 'arabica_range':
+        return arabica_range()
     if key == 'redsea':
         return history_map('seas')
     if key == 'routes':

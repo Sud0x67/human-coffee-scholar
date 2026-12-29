@@ -138,7 +138,14 @@ svg{width:100%;height:auto}
 .quick-links a,.az a{padding:.25em 0}
 }
 :target:is(p,li,tr){background:#ffedbd}
-@media(max-width:650px){
+@media screen{
+article p,figcaption,caption{text-wrap:pretty;line-break:strict}
+figure>svg{display:block}
+figure figcaption{padding:.65em 0 0}
+article :is(h3,h4)+:is(figure,.scroll){margin-top:1em}
+nav a:focus-visible,nav a:hover{background:#eee8d7}
+}
+@media screen and (max-width:650px){
 .wave-line section:before{width:2.7em}
 body{font-size:17px}
 .bar,footer{font-size:12px}
@@ -149,7 +156,19 @@ body{font-size:17px}
 #cover [lang] br{display:inline}
 h1{font-size:9.7vw}
 h2{font-size:1.8em}
-article{margin:4em auto}
+article{margin:4em auto;padding-inline:clamp(14px,4.6vw,22px)}
+header{padding-top:1.35em}
+article h3{font-size:1.33em;margin:1.8em 0 .65em}
+article h4{margin-top:1.35em}
+article p{line-height:1.85}
+figure,.scroll,aside,blockquote{margin:1.35em 0}
+aside,blockquote{padding:.85em 1em}
+table{font-size:14px;line-height:1.55}
+article .scroll :is(th,td){padding:.5em .36em}
+nav input{font-size:16px}
+}
+@media screen and (max-width:420px){
+#chapter4 .scroll :is(th,td){padding:.45em .24em}
 }
 @page{size:148mm 210mm;margin:17mm 15mm 18mm;@bottom-center{content:counter(page);font:9pt Georgia;color:#785b43}}
 @page:first{@bottom-center{content:none}}
@@ -184,6 +203,8 @@ article{margin:4em auto}
 #chapter5 p,#chapter5 figure,#chapter5 .scroll{margin:.65em 0}
 #chapter5 .sources{break-before:page}
 #chapter5 .sources li{margin-bottom:.32em}
+#chapter5-2 ~ figure:has(~ #chapter5-3) + p + p{break-before:page}
+#chapter5-2 ~ figure:has(~ #chapter5-3) + p + p + .leaf{break-before:auto;margin-top:1.1em}
 #chapter6{font-size:11.5pt;line-height:1.75}
 #chapter6 h3,#chapter6 .leaf{break-before:page;margin:0 0 .6em}
 #chapter6 .leaf{font-size:14pt}
@@ -193,6 +214,7 @@ article{margin:4em auto}
 #chapter6 .processing-map{break-before:page;margin:0}
 #chapter6 .processing-map svg{max-height:435pt}
 #chapter6 .sources{break-before:page}
+#chapter6-4 ~ .leaf ~ .leaf:has(~ #chapter6-5){break-before:auto;margin-top:1.1em}
 #chapter7{font-size:11.5pt;line-height:1.75}
 #chapter7 h3,#chapter7 .leaf{break-before:page;margin:0 0 .6em}
 #chapter7 .leaf{font-size:14pt}
@@ -239,6 +261,8 @@ article{margin:4em auto}
 #chapter1 #chapter1-6~figure:last-of-type{width:76%}
 #chapter1 figure{margin:.85em 0}
 #chapter1 p{margin:.75em 0}
+#chapter1-3 ~ p:has(~ #chapter1-4){line-height:1.85;margin:1em 0}
+#chapter1 p:has(+ p + figure + p + #chapter1-4){break-before:page}
 #intro{font-size:10.5pt;line-height:1.5}
 #intro header{padding-top:.6em}
 #intro h2{margin:0 0 .35em}
@@ -249,6 +273,10 @@ article{margin:4em auto}
 .sources li:nth-last-child(2){break-after:avoid}
 .sources ol{padding-left:1.5em}
 .sources a{font:8.4pt/1.35 sans-serif}
+:is(#chapter6,#chapter10) .sources{line-height:1.4}
+:is(#chapter6,#chapter10) .sources li{margin-bottom:.32em}
+:is(#chapter6,#chapter10) .sources a{line-height:1.25}
+#chapter12 .sources li:nth-child(11){break-before:page}
 .scene{margin:1.2em 0}
 #chapter14 .week textarea,#residual:not([hidden]){display:none}
 #chapter14 .week td{height:45pt}
@@ -260,8 +288,9 @@ article{margin:4em auto}
 #paper{display:block;break-before:page;font-size:10.5pt}
 #paper h2{margin:0 0 .6em}
 #paper h3{margin:.8em 0 .22em;font-size:12pt;border-bottom:1px solid var(--edge);padding-bottom:.15em}
-#paper a{display:flex;break-inside:avoid;line-height:1.70}
-#paper .folio-number{margin-left:auto;font-size:10pt;line-height:1.70}
+#paper a{display:flex;break-inside:avoid;line-height:1.70;align-items:baseline}
+#paper a::before{content:"";order:1;flex:1;margin:0 .6em;border-bottom:1px dotted var(--edge)}
+#paper .folio-number{order:2;font-size:10pt;line-height:1.70}
 #appendix-A,#appendix-B,#appendix-C{font-size:10.8pt;line-height:1.65}
 #appendix-A h3,#appendix-B-2,#appendix-B-4,#appendix-B .sources,.index-next{break-before:page;margin-top:0}
 #appendix-A h3{font-size:14pt}
