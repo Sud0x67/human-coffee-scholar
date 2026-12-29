@@ -229,11 +229,14 @@ article{margin:4em auto}
 #chapter2 .sources{break-before:page;line-height:1.26}
 #chapter2 .sources li{margin-bottom:.1em}
 #chapter2 .sources a{font-size:8.1pt;line-height:1.22}
-#chapter1{font-size:11.5pt;line-height:1.8}
+#chapter1{font-size:11.5pt;line-height:1.68}
 #chapter1 header{padding-top:1em}
 #chapter1 h2{margin-bottom:.6em}
 #chapter1 h3{margin:1em 0 .55em}
-#chapter1 #chapter1-4{break-before:page;margin-top:0}
+#chapter1 :is(#chapter1-2,#chapter1-4,#chapter1-5,.sources){break-before:page;margin-top:0}
+#chapter1 .history:first-of-type{width:88%;margin-inline:auto}
+#chapter1 #chapter1-6~figure{width:82%;margin:.45em auto}
+#chapter1 #chapter1-6~figure:last-of-type{width:76%}
 #chapter1 figure{margin:.85em 0}
 #chapter1 p{margin:.75em 0}
 #intro{font-size:10.5pt;line-height:1.5}
