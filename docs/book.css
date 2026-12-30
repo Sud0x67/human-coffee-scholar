@@ -279,12 +279,12 @@ nav input{font-size:16px}
 #chapter12 .sources li:nth-child(11){break-before:page}
 .scene{margin:1.2em 0}
 #chapter14 .week textarea,#residual:not([hidden]){display:none}
-#chapter14 .week td{height:45pt}
+#chapter14 .week td{height:38pt}
 #chapter13 .scroll:has(.blind){break-inside:avoid}
 #chapter13 .scroll:has(.blind) + .scroll:has(.blind){break-before:page}
 #chapter13 .blind td{height:39pt}
-#chapter14 .last-cup{break-before:page;margin-top:0}
-#chapter14 .last-cup p{margin:1.4em 0}
+#chapter14 .last-cup{width:46%;margin:0 auto}
+#chapter14 .last-cup figure{margin:0}
 #paper{display:block;break-before:page;font-size:10.5pt}
 #paper h2{margin:0 0 .6em}
 #paper h3{margin:.8em 0 .22em;font-size:12pt;border-bottom:1px solid var(--edge);padding-bottom:.15em}
